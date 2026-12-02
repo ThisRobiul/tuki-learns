@@ -1,0 +1,42 @@
+name: Content or pronunciation correction
+description: Help improve a word, answer, fact, translation or audio clip
+title: '[Content]: '
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Lesson, card, question or audio phrase
+      description: Include a stable ID if you can find it, or the visible title/text.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Correction type
+      options:
+        - Bangla text or spelling
+        - English text or phonics
+        - Mathematical answer
+        - Fact or illustration mapping
+        - Audio pronunciation or language
+        - Translation
+        - Other content issue
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Current wording and suggested correction
+      description: Explain why the correction is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Supporting source or review
+      description: Prefer a primary source or describe the relevant teaching/language review. Do not copy a copyrighted textbook page.
+  - type: textarea
+    id: audio
+    attributes:
+      label: Audio environment, if relevant
+      description: Was it a device voice or bundled fallback? Include browser/language. Do not upload a child's voice recording.

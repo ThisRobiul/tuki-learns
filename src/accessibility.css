@@ -1,0 +1,237 @@
+/* Release 0.2: readable controls and bounded layouts on small screens. */
+.sidebar {
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+.sidebar > * {
+  flex-shrink: 0;
+}
+.primary-button {
+  background: #b84f2d;
+}
+.primary-button:hover:not(:disabled) {
+  background: #a54729;
+}
+.hero-copy h2 em {
+  color: #b84f2d;
+}
+/* Revealed pairs stay readable while the game prevents additional selections. */
+.game-page .game-memory-card:disabled {
+  opacity: 1;
+}
+.mobile-sidebar-close {
+  display: none;
+}
+.page-intro > p,
+.setting-row > label,
+.section-description {
+  font-size: 1rem;
+}
+.caption,
+.help-note,
+.offline-progress p,
+.profile-strip button,
+.setting-row select {
+  font-size: 0.875rem;
+}
+.button-row {
+  flex-wrap: wrap;
+}
+.modal {
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+}
+.modal > header {
+  gap: 12px;
+}
+.modal > header h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.connection-banner {
+  flex-wrap: wrap;
+}
+.connection-banner button {
+  min-height: 44px;
+  padding: 8px 14px;
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .mobile-sidebar-close {
+    display: inline-flex;
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .sidebar {
+    padding-top: 40px;
+  }
+  .topbar .mobile-menu-button,
+  .topbar-actions .icon-button,
+  .topbar-actions .profile-avatar {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .topbar .language-button {
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+  .topbar .search-wrap > input:not([type]) {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+  .topbar .search-wrap > button {
+    min-width: 36px;
+    min-height: 44px;
+  }
+  .greeting-row p,
+  .hero-copy > p,
+  .section-heading p,
+  .subject-card p {
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+  .greeting-row .eyebrow,
+  .level-chip small,
+  .hero-kicker {
+    font-size: 0.75rem;
+  }
+  .home-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.875rem;
+  }
+  .home-footer > button {
+    min-height: 44px;
+    font-size: 0.875rem;
+  }
+}
+@media (max-width: 560px) {
+  .topbar {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 112px;
+    padding: 8px 12px;
+    gap: 4px;
+  }
+  .topbar-left {
+    display: contents;
+  }
+  .topbar-label {
+    display: none;
+  }
+  .topbar-actions {
+    margin-left: auto;
+    gap: 4px;
+  }
+  .topbar .search-wrap {
+    order: 3;
+    width: 100%;
+    max-width: none;
+    flex-basis: 100%;
+    background: #edf1f7;
+    border-radius: 12px;
+    padding: 0 12px;
+  }
+  .topbar .search-wrap > svg {
+    display: block;
+    flex-shrink: 0;
+  }
+  .topbar .search-wrap > input:not([type]) {
+    background: transparent;
+  }
+  .search-results {
+    top: 50px;
+    left: 0;
+    width: 100%;
+    max-height: 55dvh;
+  }
+  .greeting-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .greeting-row > div {
+    min-width: 0;
+    flex: 1 1 190px;
+  }
+  .greeting-row h1 {
+    font-size: 1.65rem;
+  }
+  .greeting-row .eyebrow {
+    max-width: none;
+  }
+  .level-chip {
+    flex-shrink: 0;
+    width: auto;
+    min-width: 100px;
+    align-self: flex-start;
+    font-size: 0.875rem;
+    min-height: 56px;
+  }
+  .home-hero {
+    min-height: 520px;
+  }
+  .hero-copy {
+    padding: 25px 22px;
+  }
+  .hero-copy h2 {
+    font-size: clamp(2rem, 8.5vw, 2.5rem);
+  }
+  .hero-copy h2 > span {
+    white-space: normal;
+  }
+  .hero-copy > p {
+    font-size: 1rem;
+  }
+  .hero-scene {
+    height: 195px;
+    bottom: 0;
+  }
+  .hero-button {
+    font-size: 1rem;
+  }
+  .subject-card {
+    min-height: 220px;
+    padding: 15px;
+  }
+  .subject-card h3 {
+    font-size: 1.1rem;
+    line-height: 1.5;
+  }
+  .subject-card p {
+    max-width: none;
+  }
+  .subject-card-copy > span {
+    font-size: 0.875rem;
+  }
+  .daily-adventure .adventure-list button {
+    min-height: 72px;
+  }
+  .adventure-list strong {
+    font-size: 1rem;
+  }
+  .adventure-list small {
+    font-size: 0.875rem;
+  }
+  .settings-grid .panel {
+    min-width: 0;
+    padding: 20px;
+  }
+  .settings-grid .setting-row {
+    gap: 12px;
+  }
+  .setting-row select {
+    max-width: 55%;
+  }
+  .age-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .age-option {
+    min-height: 100px;
+  }
+}

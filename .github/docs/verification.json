@@ -1,0 +1,142 @@
+{
+  "release": "0.2.0",
+  "reportDate": "2026-12-02",
+  "timezone": "Asia/Dhaka",
+  "baselineSourceSha256": "10a519d870af29c0a6cad87618b95a38091292175c5eb15d382d4a96e5208272",
+  "tests": {
+    "passed": 184,
+    "failed": 0,
+    "files": [
+      {
+        "path": "tests/audio-recovery.test.ts",
+        "status": "passed",
+        "tests": 4
+      },
+      {
+        "path": "tests/integration-logic.test.ts",
+        "status": "passed",
+        "tests": 9
+      },
+      {
+        "path": "tests/service-worker.test.ts",
+        "status": "passed",
+        "tests": 12
+      },
+      {
+        "path": "src/content/curriculum.test.ts",
+        "status": "passed",
+        "tests": 15
+      },
+      {
+        "path": "src/core/navigation.test.ts",
+        "status": "passed",
+        "tests": 2
+      },
+      {
+        "path": "src/core/progress.test.ts",
+        "status": "passed",
+        "tests": 5
+      },
+      {
+        "path": "src/core/progressController.test.ts",
+        "status": "passed",
+        "tests": 12
+      },
+      {
+        "path": "src/core/pwaLifecycle.test.ts",
+        "status": "passed",
+        "tests": 12
+      },
+      {
+        "path": "src/core/routeHistory.test.ts",
+        "status": "passed",
+        "tests": 13
+      },
+      {
+        "path": "src/features/games/engine.test.ts",
+        "status": "passed",
+        "tests": 18
+      },
+      {
+        "path": "src/features/games/rounds.test.ts",
+        "status": "passed",
+        "tests": 10
+      },
+      {
+        "path": "src/features/parent/activity-results.test.ts",
+        "status": "passed",
+        "tests": 5
+      },
+      {
+        "path": "src/features/parent/backup.test.ts",
+        "status": "passed",
+        "tests": 2
+      },
+      {
+        "path": "src/features/parent/profile-actions.test.ts",
+        "status": "passed",
+        "tests": 3
+      },
+      {
+        "path": "src/features/learning/LearningPages.test.ts",
+        "status": "passed",
+        "tests": 4
+      },
+      {
+        "path": "src/features/learning/quizState.test.ts",
+        "status": "passed",
+        "tests": 5
+      },
+      {
+        "path": "src/features/studio/studio-audit.test.ts",
+        "status": "passed",
+        "tests": 28
+      },
+      {
+        "path": "src/features/studio/studio-progress.test.ts",
+        "status": "passed",
+        "tests": 10
+      },
+      {
+        "path": "src/features/studio/tracing.test.ts",
+        "status": "passed",
+        "tests": 15
+      }
+    ]
+  },
+  "checks": {
+    "eslint": "passed",
+    "typescriptAndProductionBuild": "passed",
+    "dependencyAuditKnownVulnerabilities": 0,
+    "audioDecodePassed": 1129,
+    "playwrightTestsCollected": 8,
+    "playwrightBrowserSuiteExecuted": false
+  },
+  "build": {
+    "files": 1166,
+    "bytes": 23224936,
+    "audioFiles": 1129,
+    "audioBytes": 21525919,
+    "coreVersion": "33990ac00a44",
+    "audioVersion": "0e66a0b992cf",
+    "precacheAssets": 33,
+    "mainJsKB": 483.01,
+    "mainJsGzipKB": 136.46
+  },
+  "tools": {
+    "node": "v24.22.3",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "browserEvidence": {
+    "cachedOriginUnavailableReload": "passed",
+    "networkForcedOffline": false,
+    "cachedListeningClipPlayback": "passed",
+    "audioCacheRetentionAfterCoreUpdate": 1129,
+    "galleryDeleteCancelFocus": "passed",
+    "galleryOpenFocus": "passed",
+    "mobileHomeWidths": [320, 390],
+    "writingAndDrawingWidth": 320,
+    "shortDrawerViewport": [390, 390],
+    "physicalDevicesTested": false
+  }
+}

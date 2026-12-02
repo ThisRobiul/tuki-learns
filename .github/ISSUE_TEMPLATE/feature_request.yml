@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest a learning, usability or accessibility improvement
+title: '[Feature]: '
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: The learning or user need
+      description: What problem would this solve for a child, caregiver or contributor?
+    validations:
+      required: true
+  - type: textarea
+    id: approach
+    attributes:
+      label: Suggested behaviour
+      description: Describe the smallest useful outcome, including a keyboard/tap alternative where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and tradeoffs
+      description: Mention offline, privacy, content/licensing and maintenance implications when relevant.

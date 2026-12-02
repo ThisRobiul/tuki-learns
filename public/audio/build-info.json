@@ -1,0 +1,17 @@
+{
+  "tool": "eSpeak-NG / @echogarden/espeak-ng-emscripten",
+  "version": "0.3.5",
+  "voiceLanguages": [
+    "bn",
+    "en-us"
+  ],
+  "voiceGender": 2,
+  "rateWordsPerMinute": 140,
+  "pitch": 54,
+  "pitchRange": 45,
+  "output": "MP3 mono 22050 Hz 48 kbps",
+  "clips": 1129,
+  "builtAt": "2026-12-02T14:14:42.631Z",
+  "license": "Original text and generated audio: CC BY 4.0. Build-time GPL synthesis engine is not included.",
+  "quality": "Synthetic fallback, not human narration; independent pronunciation review pending."
+}

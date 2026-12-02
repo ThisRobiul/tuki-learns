@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a reproducible app problem
+title: '[Bug]: '
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: 'Use fictional sample data. Do not upload child names/photos, private backups, credentials or exploit details. Read SECURITY.md for sensitive reports.'
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Describe the expected and actual behaviour.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the route, lesson/game and sequence of actions.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, operating system and device
+      placeholder: 'Example: Chrome on Android, touch input'
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Mention online/offline status and whether a local or hosted build was used.
