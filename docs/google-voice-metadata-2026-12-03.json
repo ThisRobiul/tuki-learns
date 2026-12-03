@@ -1,0 +1,21 @@
+{
+  "checkedDate": "2026-12-03",
+  "purpose": "Verify the API identifier of the user-approved AI Studio Fola voice",
+  "request": {
+    "method": "GET",
+    "url": "https://generativelanguage.googleapis.com/v1beta/voices?search=Fola&page_size=20"
+  },
+  "httpStatus": 200,
+  "voiceCount": 1,
+  "matchingVoices": [
+    {
+      "id": "en-us-fola",
+      "display_name": "Fola",
+      "type": "prebuilt",
+      "language_code": "en-US"
+    }
+  ],
+  "authentication": "Authorized private credential supplied in x-goog-api-key header; credential excluded from all saved metadata",
+  "audioGenerationRequests": 0,
+  "notes": "Sanitized subset of the observed metadata response. Read-only authentication success does not certify generation access or full-pack pronunciation."
+}

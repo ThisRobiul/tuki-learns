@@ -6,7 +6,7 @@
 
 An original, Bangla-first learning web app for children aged 3–9. Explore letters, words, numbers, everyday knowledge, creative activities and short stories, with English navigation and local parent controls.
 
-**Release:** 0.3.0 · **Code:** MIT · **Original content/art:** CC BY 4.0 · **Architecture:** static React PWA, no required backend
+**Development version:** 0.3.0 · **Code:** MIT · **Original content/art:** CC BY 4.0 · **Architecture:** static React PWA, no required backend
 
 Version 0.3.0 adds a bilingual vocabulary explorer and a new neural narration pipeline to the audited learning app. The existing repository is [ThisRobiul/tuki-learns](https://github.com/ThisRobiul/tuki-learns). A prepared release does not establish that this version has been pushed or deployed: the [QA record](docs/QA.md) records verified checks and publication status. See the [release scope](docs/RELEASE_SCOPE.md) for teaching and device-testing boundaries; the [0.2.0 audit](docs/AUDIT-0.2.0.md) remains a historical record.
 
@@ -14,7 +14,7 @@ Version 0.3.0 adds a bilingual vocabulary explorer and a new neural narration pi
 
 - Added **164 bilingual vocabulary entries in 12 categories**, each with a Bengali name, English name and a short fact in both languages. Animals, birds and human body parts receive dedicated coverage.
 - Added the `#/explore` vocabulary screen, search across the new word library, shareable category/item routes, category translation practice and an interactive body view with **24 named targets**.
-- **Voice decision, 3 December 2026:** the user approved a 31-second Google AI Studio / Fola sample (`gemini-3.8-flash-tts`). The complete pack is not yet acquired or integrated. The earlier IndicTiny / Kokoro candidate is held and unapproved. The required release catalogue contains **1,779 phrases: 905 Bengali and 874 English**; sample acceptance does not approve all clips. See [voice status](docs/VOICE_STATUS.md).
+- **Voice decision, 3 December 2026:** the user approved a 31-second Google AI Studio / Fola sample (`gemini-3.8-flash-tts`); the API voice identity `en-us-fola` was verified through a read-only metadata request. The owner will generate audio from the complete **1,779-phrase text pack: 905 Bengali and 874 English**, then return ID-named WAV files. The pack includes 46 reviewed spoken forms and 179 optional batches of up to ten phrases. Full audio generation and integration remain pending; the earlier IndicTiny / Kokoro candidate remains held and unapproved. See [voice status](docs/VOICE_STATUS.md) and the [manual delivery guide](docs/MANUAL_AUDIO_DELIVERY_BN.md).
 - Made bundled recordings the default playback path, with an explicit device-voice choice and slower playback that preserves pitch. The accepted Google sample is synthetic speech with requested Bangladeshi Bengali delivery; it is not human narration or independent teacher approval. The app still contains the historical narration until the full replacement is reviewed and integrated.
 - Added **seven real CC0 animal-call recordings**, cached with the app core, with individual source and licence credits.
 - Retained existing curriculum IDs and the progress schema. Restored project guides to the root `docs/` directory so repository documentation links resolve correctly.

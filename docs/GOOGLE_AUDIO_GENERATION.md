@@ -2,7 +2,7 @@
 
 Updated: 3 December 2026.
 
-The owner listened to a **31-second Bengali sample in Google AI Studio** and approved its pronunciation and tone. The observed model was `gemini-3.8-flash-tts`; the voice was **Fola**. AI Studio's **Get code** export also identified `prebuilt_voice_config.voice_name = "Fola"`. This approval selects the voice and style; it does not mean every app recording has been generated or reviewed.
+The owner listened to a **31-second Bengali sample in Google AI Studio** and approved its pronunciation and tone. The observed model was `gemini-3.8-flash-tts`; the voice was **Fola**. AI Studio's **Get code** export also identified `prebuilt_voice_config.voice_name = "Fola"`. A subsequent authorized read-only `GET /v1beta/voices?search=Fola&page_size=20` returned the exact prebuilt voice **`en-us-fola`**, display name **Fola**. That verified catalogue identifier is the generator's default. The catalogue's `en-US` primary-language label is metadata; the approved sample was spoken in Bengali. This approval selects the voice and style; it does not mean every app recording has been generated or reviewed.
 
 `scripts/generate-google-audio.mjs` prepares the app's complete phrase catalogue for this voice. It **defaults to a local dry-run**. The implementation has contract tests and real FFmpeg encode/decode tests using synthetic fixtures. An authenticated Google API smoke run is still required; no successful live API batch is claimed.
 
@@ -40,7 +40,9 @@ The current catalogue contains **1,779 unique phrase keys: 905 Bengali and 874 E
 
 Optional `--language bn` or `--language en` selects one language. Keep the same language scope when resuming a staging directory. To produce one complete deployment pack, use the default `all` scope throughout.
 
-Visible exercise blanks are rendered as “ফাঁকা ঘর” or “blank”; a few letter-gap exercises explicitly separate the letter names. These transcript adjustments are recorded alongside the original key and text. A catalogue entry may include an explicitly reviewed `spokenText` override, but its key must still match the original normalized text exactly. Duplicate or mismatched keys are rejected.
+The exact-key map in `scripts/reviewed-spoken-overrides.json` contains **46 reviewed spoken forms** (23 Bengali, 23 English). It covers combining vowel signs, letter and conjunct questions, arithmetic symbols and the 14 earlier blank exercises. For example, `ক + ে = ?` becomes a question about adding এ-কার, and `১২ ÷ ৩ = কত?` becomes “বারোকে তিন দিয়ে ভাগ করলে কত হয়?”. These forms preserve each question's meaning without speaking its answer. Visible exercise blanks become “ফাঁকা ঘর” or “blank”; letter-gap exercises explicitly separate the letter names. Original app lookup keys and displayed text are unchanged. The same reviewed map is included in the manual recording text pack.
+
+These transcript adjustments are recorded alongside the original key and text. A catalogue entry may include an explicitly reviewed `spokenText` override, but its key must still match the original normalized text exactly. Duplicate or mismatched keys are rejected.
 
 ## 2. Configure a key privately and generate one clip
 
@@ -59,12 +61,15 @@ node scripts/generate-google-audio.mjs \
   --catalogue /tmp/tuki-audio-catalogue.json \
   --generate \
   --output /tmp/tuki-google-audio \
-  --max-new 1
+  --max-new 1 \
+  --retries 0
 ```
 
-The default model and voice are the observed `gemini-3.8-flash-tts` and `Fola`. No other voice or provider is silently substituted. `--voice` is available only for a deliberate change; it changes the build fingerprint and requires a separate staging directory.
+The default model is `gemini-3.8-flash-tts`; the verified voice identifier is `en-us-fola` (display name **Fola**). No other voice or provider is silently substituted. `--voice` is available only for a deliberate change; it changes the build fingerprint and requires a separate staging directory.
 
 The first authenticated clip must be listened to before scaling the run. The newer REST request format follows official documentation, but a contract test cannot establish access in a particular Google account or guarantee that the generated voice matches the approved browser sample.
+
+`--retries 0` ensures this smoke run makes only one generation request. The default retry allowance remains two when the flag is omitted. A deliberately longer request can use `--request-timeout-ms 600000`; the default is 120000 ms and the maximum is ten minutes. Increasing the timeout does not raise Google's token limits or the generator's ten-minute audio-duration guard.
 
 ## 3. Resume the batch
 
@@ -79,7 +84,7 @@ node scripts/generate-google-audio.mjs \
   --interval-ms 20000
 ```
 
-The script makes sequential requests, spaces new clip requests by the configured interval, and allows at most two retries for 429 or transient server errors. It honours `Retry-After`. A pause longer than 60 seconds, or an exhausted retry allowance, is recorded in the checkpoint; the run stops and refuses to resume before that time. It does not change accounts, keys or services to evade a quota.
+The script makes sequential requests, spaces new clip requests by the configured interval, and allows two retries by default for 429 or transient server errors (`--retries 0` disables retries; the supported range is 0–3). It honours `Retry-After`. A pause longer than 60 seconds, or an exhausted retry allowance, is recorded in the checkpoint; the run stops and refuses to resume before that time. It does not change accounts, keys or services to evade a quota.
 
 A network timeout has an ambiguous billing outcome, so it stops without automatically repeating the request. Completed files remain reusable. If a process stops after writing audio but before committing its checkpoint, it preserves those files and asks for inspection; it never overwrites them or silently makes another paid request for them.
 
@@ -131,4 +136,4 @@ Official sources, checked 3 December 2026:
 - [Current pricing](https://aistudio.google.com/docs/pricing#gemini-3.8-flash-tts)
 - [Project rate limits](https://aistudio.google.com/docs/rate-limits)
 
-The live AI Studio UI and Get code export were the evidence for the selected **Fola** voice. The static documentation's curated voice list did not contain that display name, so the UI export was checked instead of guessing an alternative.
+The live AI Studio UI and Get code export established the selected **Fola** voice. The static documentation's curated voice list did not contain that display name, so the identifier was verified with the authorized read-only voice catalogue. The sanitized result is recorded in [google-voice-metadata-2026-12-03.json](google-voice-metadata-2026-12-03.json). It contains no credential or project identifier. Current [Google API key documentation](https://aistudio.google.com/docs/api-key) describes newer authorization keys; the ordinary `x-goog-api-key` header successfully authenticated this metadata request.

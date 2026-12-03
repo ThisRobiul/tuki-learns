@@ -5,11 +5,13 @@
 ## ব্যবহৃত কণ্ঠ ও model
 
 - AI Studio-তে দেখা model: **Gemini 3.8 Flash TTS**, identifier `gemini-3.8-flash-tts`।
-- Voice: **Fola**; UI-তে বর্ণনা ছিল “Clear and friendly., Medium pitch”।
+- Voice: **Fola**; UI-তে বর্ণনা ছিল “Clear and friendly., Medium pitch”। Read-only voices-list যাচাইয়ে API identifier **`en-us-fola`** পাওয়া গেছে; কোনো audio-generation API request করা হয়নি।
 - Player-এ সময়: **৩১ সেকেন্ড**। মূল ফাইল সংগ্রহের পরে decoded duration ও SHA-256 লেখা হবে।
 - UI-তে **No API key selected** দেখালেও নমুনা তৈরি ও playback সফল হয়েছে। এতে পরবর্তী bulk API generation-এর access বা quota নিশ্চিত হয় না।
 
-আগে দেখা first-use terms পর্দা এখন এই নমুনা তৈরির বাধা নয়। বর্তমান বাধা হলো তৈরি অডিও ফাইলটি কাজের জায়গায় আনা: player-এর `data:audio` থেকে স্বয়ংক্রিয় transfer browser security আটকে দিয়েছে। তাই AI Studio-এর download ব্যবহার করে ফাইলটি হাতে সংগ্রহ ও transfer করতে হবে। কোনো Google sample এখনও `public/audio`-তে বসানো হয়নি।
+**এখন ব্যবহারকারী নিজেই Google AI Studio-তে বাকি অডিও তৈরি করবেন।** দেওয়া পূর্ণ text pack-এ **১,৭৭৯টি পাঠ্য—৯০৫ বাংলা ও ৮৭৪ ইংরেজি** আছে। প্রতিটির আলাদা ID-সহ prompt এবং চাইলে সর্বোচ্চ ১০টি পাঠ্য একসঙ্গে নেওয়ার **১৭৯টি batch—৯১ বাংলা ও ৮৮ ইংরেজি** দেওয়া হয়েছে। বর্ণ, ফাঁকা ঘর ও গণিতের চিহ্ন ঠিকভাবে পড়ার জন্য **৪৬টি spoken form** পর্যালোচনা করা হয়েছে; অ্যাপের মূল key বা দৃশ্যমান পাঠ্য বদলায়নি।
+
+ব্যবহারকারী pack-এ দেওয়া ID ও filename অনুযায়ী WAV ফাইল ফিরিয়ে দেবেন। Batch ব্যবহার করলে অ্যাপে বসানোর আগে পাঠ্য অনুযায়ী অডিও ভাগ ও যাচাই করতে হবে। বিস্তারিত [অডিও ফেরত দেওয়ার নির্দেশনা](MANUAL_AUDIO_DELIVERY_BN.md)-তে দেখুন। এখনও কোনো Google audio `public/audio`-তে বসানো হয়নি; সব অডিও তৈরি, সংগ্রহ ও পরীক্ষা বাকি।
 
 ## বলার ধরন — হুবহু ব্যবহৃত Style instructions
 

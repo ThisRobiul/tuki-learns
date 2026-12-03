@@ -1,6 +1,6 @@
 # Voice status — 3 December 2026
 
-**The user approved the 31-second Google AI Studio / Fola sample. The complete narration pack has not yet been acquired or integrated into Tuki.** This is a draft source checkpoint, not a completed 0.3.0 audio release.
+**The user approved the 31-second Google AI Studio / Fola sample and chose to generate the remaining audio manually from the complete supplied text pack.** The complete narration pack has not yet been generated, acquired or integrated into Tuki. This is a draft source checkpoint, not a completed 0.3.0 audio release.
 
 ## Accepted sample
 
@@ -11,13 +11,14 @@
 | UI model name | Gemini 3.8 Flash TTS |
 | Model identifier | `gemini-3.8-flash-tts` |
 | Voice | `Fola` |
+| Verified API voice identifier | `en-us-fola` |
 | UI voice description | Clear and friendly., Medium pitch |
 | Player duration | 31 seconds |
 | User feedback | “উচ্চারণ সুন্দর - ভালো লেগেছে এই রকম ভয়েস রাখতে পারো” |
 | Scope of approval | This generated sample's pronunciation and voice character |
 | Requested style | Natural Bangladeshi Bengali, warm patient adult teacher, normal rhythm, short word pauses, no singing |
 
-The web interface generated the sample successfully while showing **No API key selected**. This does not establish API access, quota, pricing or reproducibility of a full batch. The sample uses a synthetic voice; user acceptance does not make it a human recording or independent teacher certification.
+The web interface generated the sample successfully while showing **No API key selected**. Later, one authenticated, read-only voices-list request verified Fola’s API identifier as `en-us-fola`. No audio-generation API request was made. The observed free API limits were 3 requests per minute and 10 requests per day; these were the account’s displayed limits at verification, not a guarantee for another account or future date. The temporary local credential was removed, and no credential or project identifier is included in this repository. This metadata check does not validate a full audio batch. The sample uses a synthetic voice; user acceptance does not make it a human recording or independent teacher certification.
 
 ### Exact transcript entered
 
@@ -35,9 +36,17 @@ These settings record the successful trial. Future generated clips still need ch
 
 ## Acquisition and integration status
 
-The generated sample exists in the Google AI Studio player, but its audio file has not been transferred into this repository. Automated transfer from the player's `data:audio` source was blocked by browser security; the next step is a manual download and transfer of the generated audio. No audio file hash or exact decoded duration is recorded until the file is acquired. No API key is stored in the app, repository or chat.
+The owner chose to create the audio in Google AI Studio and return the downloaded WAV files using the IDs and filenames supplied in the complete manual text pack. That pack covers **1,779 exact catalogue keys: 905 Bengali and 874 English**, with individual ID-labelled prompts and **179 optional batches of up to ten phrases**: 91 Bengali batches and 88 English batches. The final batch in each language can contain fewer than ten phrases.
+
+The pack includes **46 reviewed spoken forms** for symbol, letter-gap and arithmetic prompts. These replace symbols with their intended spoken wording while retaining the original catalogue lookup keys and visible app text; they do not supply quiz answers. Use the individual prompts when one-file-per-key delivery is practical. Optional batch audio will need separation and verification before app integration. Follow [the manual delivery guide](MANUAL_AUDIO_DELIVERY_BN.md) for the return structure.
+
+No Google audio file has yet been transferred into this repository, so no file hash or exact decoded duration is claimed. The complete text pack is a generation handoff, not a completed audio pack. No API key is stored in the app, repository or chat.
 
 After acquisition, record the original audio file and hash, preserve these model/voice/transcript settings, prepare the required catalogue clips, review teaching-critical pronunciations, and verify final manifest coverage and playback. The child's app will use stored audio assets; the current implementation does not call a Google voice API at runtime.
+
+## Verification checkpoint
+
+GitHub CI passed for commit `ba8ae1a`, including 213 application tests and 18 Node audio-tooling tests. The subsequent generator/manual-pack changes pass 20 Node tests locally; their new commit’s CI result is still pending. Text-pack completeness and successful tests do not establish pronunciation or playback quality for audio that has not yet been returned.
 
 ## Historical candidates and current app
 

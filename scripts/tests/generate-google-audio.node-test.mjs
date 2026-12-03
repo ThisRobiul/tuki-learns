@@ -54,7 +54,7 @@ test('catalogue keys are preserved while gap exercises receive explicit spoken t
   assert.equal(request.model, MODEL);
   assert.equal(request.input[0].content[0].text, entry.spokenText);
   assert.equal(request.input[0].content[0].annotations[0].style, STYLES.en);
-  assert.deepEqual(request.generation_config.speech_config, [{ voice: 'Fola' }]);
+  assert.deepEqual(request.generation_config.speech_config, [{ voice: 'en-us-fola' }]);
   assert.equal(request.store, false);
   assert.equal(request.stream, false);
   assert.deepEqual(request.response_format, {
@@ -67,6 +67,26 @@ test('catalogue keys are preserved while gap exercises receive explicit spoken t
   assert.throws(() => buildRequest(entry, { voice: 'Fola\nsecret' }), /identifier/);
 });
 
+test('reviewed written notation becomes spoken questions without changing keys or giving answers', () => {
+  const rows = [
+    { language: 'bn', text: 'ক + ে = ?' },
+    { language: 'bn', text: '১২ ÷ ৩ = কত?' },
+    { language: 'bn', text: 'b _ o k-এ কোন অক্ষর বসবে?' },
+    { language: 'en', text: 'What is 10 + 10?' },
+  ].map((row) => ({ ...row, key: `${row.language}:${row.text}` }));
+  const entries = validateCatalogue(rows);
+  assert.deepEqual(
+    entries.map((entry) => entry.key),
+    rows.map((entry) => entry.key),
+  );
+  assert.equal(entries[0].spokenText, 'ক-এর সঙ্গে এ-কার যোগ করলে কী হয়?'.normalize('NFC'));
+  assert.equal(entries[1].spokenText, 'বারোকে তিন দিয়ে ভাগ করলে কত হয়?'.normalize('NFC'));
+  assert.equal(entries[2].spokenText, 'বি, ফাঁকা ঘর, ও, কে। ফাঁকা ঘরে কোন ইংরেজি অক্ষরটি বসবে?');
+  assert.equal(entries[3].spokenText, 'What is ten plus ten?');
+  for (const entry of entries)
+    assert.equal(buildRequest(entry).input[0].content[0].text, entry.spokenText);
+});
+
 test('documented REST audio and PCM outputs decode, but ambiguous/truncated/wrong-rate audio cannot pass', () => {
   const decoded = extractAudio(restResponse());
   assert.deepEqual(decoded.wav, wav);
@@ -74,6 +94,9 @@ test('documented REST audio and PCM outputs decode, but ambiguous/truncated/wron
   assert.equal(decoded.quality.sampleRate, 24000);
   const raw = extractAudio(restResponse(tone(), 'audio/l16;rate=24000;channels=1'));
   assert.deepEqual(raw.wav, wav);
+  const wrongMetadata = restResponse(tone(), 'audio/l16');
+  wrongMetadata.steps[0].content[0].sample_rate = 16000;
+  assert.throws(() => extractAudio(wrongMetadata), /sample rate/);
   assert.throws(() => extractAudio(restResponse(tone(), 'audio/l16;rate=16000')), /MIME/);
   assert.throws(
     () => extractAudio({ output_audio: { data: wav.toString('base64') } }),
@@ -164,6 +187,42 @@ test('long server cooldown, authentication errors and ambiguous network failures
     (error) => /interrupted/.test(error.message) && !error.message.includes('private-value'),
   );
   assert.equal(calls, 1);
+});
+
+test('zero retries makes exactly one POST and long-form timeout stays explicitly bounded', async () => {
+  const request = buildRequest(validateCatalogue(catalogue)[0]);
+  let calls = 0;
+  await assert.rejects(
+    requestAudio(request, {
+      apiKey: 'fixture-only',
+      retries: 0,
+      requestTimeoutMs: 600000,
+      now: () => 1000,
+      fetchImpl: async (_url, options) => {
+        calls++;
+        assert.equal(options.signal.aborted, false);
+        return new Response('', { status: 503, headers: { 'retry-after': '3' } });
+      },
+      sleepImpl: async () => {
+        assert.fail('zero retry mode must not sleep and retry');
+      },
+    }),
+    (error) => error instanceof RetryLaterError && error.retryAt === 4000,
+  );
+  assert.equal(calls, 1);
+  await assert.rejects(
+    requestAudio(request, {
+      apiKey: 'fixture-only',
+      requestTimeoutMs: 600001,
+      fetchImpl: async () => {
+        assert.fail('invalid timeout must fail before a request');
+      },
+    }),
+    /timeout/,
+  );
+  const plan = await generateAudio({ catalogue, retries: 0, requestTimeoutMs: 600000 });
+  assert.equal(plan.retries, 0);
+  assert.equal(plan.requestTimeoutMs, 600000);
 });
 
 test('default dry-run and missing-key runs perform no network or output writes', async () => {

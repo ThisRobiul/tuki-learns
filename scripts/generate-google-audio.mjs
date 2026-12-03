@@ -6,10 +6,12 @@ import { promisify } from 'node:util';
 import { lstat, mkdir, readFile, readdir, realpath, rename, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import reviewedSpokenOverrides from './reviewed-spoken-overrides.json' with { type: 'json' };
 
 export const ENDPOINT = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 export const MODEL = 'gemini-3.8-flash-tts';
-export const VOICE = 'Fola';
+// Verified against Google's read-only voice catalogue on 2026-12-03.
+export const VOICE = 'en-us-fola';
 export const STYLES = Object.freeze({
   bn: 'Speak in natural Bangladeshi Bengali (bn-BD), like a warm, patient adult teacher. Use clear, accurate standard Bengali pronunciation and a gentle conversational rhythm. Say each isolated word clearly with a short pause; read sentences with natural intonation. Use a normal, unforced human tone. Do not sing, exaggerate, spell out letters, or add any words.',
   en: 'Speak in clear, natural English, like a warm, patient adult teacher. Use accurate pronunciation and a gentle conversational rhythm. Say each isolated word clearly with a short pause; read sentences with natural intonation. Preserve any Bengali words with natural Bangladeshi Bengali pronunciation. Use a normal, unforced human tone. Do not sing, exaggerate, or add any words. Read isolated alphabet letters as letter names.',
@@ -26,6 +28,8 @@ const normalize = (text) => text.normalize('NFC').replace(/\s+/g, ' ').trim();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function spokenText(text, language) {
+  const reviewed = reviewedSpokenOverrides[`${language}:${text}`];
+  if (reviewed !== undefined) return reviewed;
   const blank = language === 'bn' ? 'ফাঁকা ঘর' : 'blank';
   for (const [written, letters] of [
     ['b _ o k', ['B', blank, 'O', 'K']],
@@ -185,6 +189,11 @@ export function extractAudio(response) {
   if (audio.length !== 1) throw new Error('Expected exactly one generated audio block');
   const item = audio[0];
   if (
+    (item.sample_rate !== undefined && item.sample_rate !== SAMPLE_RATE) ||
+    (item.channels !== undefined && item.channels !== 1)
+  )
+    throw new Error('Unexpected generated audio sample rate or channel count');
+  if (
     typeof item.data !== 'string' ||
     !item.data.length ||
     item.data.length > (MAX_AUDIO_BYTES * 4) / 3 + 4 ||
@@ -250,12 +259,25 @@ async function responseJson(response) {
 
 export async function requestAudio(
   request,
-  { apiKey, fetchImpl = fetch, sleepImpl = sleep, now = Date.now, retries = 2 } = {},
+  {
+    apiKey,
+    fetchImpl = fetch,
+    sleepImpl = sleep,
+    now = Date.now,
+    retries = 2,
+    requestTimeoutMs = 120000,
+  } = {},
 ) {
   if (!apiKey || typeof apiKey !== 'string' || /[\r\n]/.test(apiKey))
     throw new Error('Set GEMINI_API_KEY privately in the local environment');
   if (!Number.isSafeInteger(retries) || retries < 0 || retries > 3)
     throw new Error('Retries must be 0–3');
+  if (
+    !Number.isSafeInteger(requestTimeoutMs) ||
+    requestTimeoutMs < 1000 ||
+    requestTimeoutMs > 600000
+  )
+    throw new Error('Request timeout must be 1000–600000 ms');
   for (let attempt = 0; attempt <= retries; attempt++) {
     let response;
     try {
@@ -264,7 +286,7 @@ export async function requestAudio(
         redirect: 'error',
         headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
         body: JSON.stringify(request),
-        signal: AbortSignal.timeout(120000),
+        signal: AbortSignal.timeout(requestTimeoutMs),
       });
     } catch {
       throw new Error(
@@ -382,6 +404,8 @@ export async function generateAudio(
     format = 'wav',
     maxNew = 1,
     intervalMs = 20000,
+    retries = 2,
+    requestTimeoutMs = 120000,
     apiKey = process.env.GEMINI_API_KEY,
   },
   dependencies = {},
@@ -395,6 +419,14 @@ export async function generateAudio(
     throw new Error('max-new must be 1 to the selected phrase count');
   if (!Number.isSafeInteger(intervalMs) || intervalMs < 1000 || intervalMs > 60000)
     throw new Error('interval-ms must be 1000–60000');
+  if (!Number.isSafeInteger(retries) || retries < 0 || retries > 3)
+    throw new Error('retries must be 0–3');
+  if (
+    !Number.isSafeInteger(requestTimeoutMs) ||
+    requestTimeoutMs < 1000 ||
+    requestTimeoutMs > 600000
+  )
+    throw new Error('request-timeout-ms must be 1000–600000');
   const firstRequest = buildRequest(entries[0], { voice, format });
   const config = {
     format: FORMAT,
@@ -416,6 +448,8 @@ export async function generateAudio(
     transcriptOverrides: entries.filter((entry) => entry.spokenText !== entry.text).length,
     maxNew,
     intervalMs,
+    retries,
+    requestTimeoutMs,
     fingerprint,
     requestExample: firstRequest,
     fullPackListeningApproved: false,
@@ -515,6 +549,8 @@ export async function generateAudio(
         fetchImpl: dependencies.fetchImpl,
         sleepImpl: wait,
         now,
+        retries,
+        requestTimeoutMs,
       });
     } catch (error) {
       if (error instanceof RetryLaterError) {
@@ -575,7 +611,7 @@ async function main() {
     args = {};
   if (argv.includes('--help')) {
     console.log(
-      'Usage: node scripts/generate-google-audio.mjs --catalogue /path/catalogue.json [--language bn|en|all] [--voice Fola] [--format wav|pcm] [--generate --output /path/staging --max-new 1 --interval-ms 20000]',
+      'Usage: node scripts/generate-google-audio.mjs --catalogue /path/catalogue.json [--language bn|en|all] [--voice en-us-fola] [--format wav|pcm] [--generate --output /path/staging --max-new 1 --interval-ms 20000 --retries 0 --request-timeout-ms 120000]',
     );
     return;
   }
@@ -594,6 +630,8 @@ async function main() {
         '--format',
         '--max-new',
         '--interval-ms',
+        '--retries',
+        '--request-timeout-ms',
       ].includes(option) ||
       !argv[i + 1] ||
       argv[i + 1].startsWith('--')
@@ -613,6 +651,8 @@ async function main() {
     format: args['--format'] ?? 'wav',
     maxNew: args['--max-new'] ? Number(args['--max-new']) : 1,
     intervalMs: args['--interval-ms'] ? Number(args['--interval-ms']) : 20000,
+    retries: args['--retries'] === undefined ? 2 : Number(args['--retries']),
+    requestTimeoutMs: args['--request-timeout-ms'] ? Number(args['--request-timeout-ms']) : 120000,
   });
   console.log(JSON.stringify(result, null, 2));
 }
