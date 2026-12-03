@@ -53,4 +53,34 @@ describe('progress, privacy and persistence', () => {
   });
   it('uses local calendar dates without UTC drift', () =>
     expect(localDay(new Date(2026, 11, 2, 0, 5))).toBe('2026-12-02'));
+  it('migrates older voice settings to recordings and preserves an explicit device choice', () => {
+    const original = initialState();
+    const { voiceSource: _source, ...legacy } = original.settings;
+    expect(parseState({ ...original, settings: legacy })?.settings.voiceSource).toBe('recorded');
+    expect(
+      parseState({ ...original, settings: { ...legacy, voiceSource: 'device' } })?.settings
+        .voiceSource,
+    ).toBe('device');
+    expect(
+      parseState({ ...original, settings: { ...legacy, voiceSource: 'unknown' } })?.settings
+        .voiceSource,
+    ).toBe('recorded');
+  });
+  it('keeps new vocabulary results through a saved-state and backup round trip', () => {
+    const original = initialState();
+    original.profiles[0] = recordCompletion(original.profiles[0], {
+      id: 'vocabulary-body-match',
+      subject: 'world',
+      title: 'শরীরের অঙ্গ',
+      correct: 5,
+      total: 6,
+    });
+    const restored = parseState(JSON.parse(JSON.stringify(original)));
+    expect(restored?.profiles[0].completed['vocabulary-body-match']).toMatchObject({
+      correct: 5,
+      total: 6,
+      attempts: 1,
+      subject: 'world',
+    });
+  });
 });

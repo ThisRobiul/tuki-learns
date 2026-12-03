@@ -21,6 +21,7 @@ export interface Settings {
   dailyLimit: number;
   breakAfter: number;
   remoteVoice: boolean;
+  voiceSource: 'recorded' | 'device';
 }
 export interface AppState {
   schemaVersion: 1;
@@ -67,6 +68,7 @@ export function initialState(): AppState {
       dailyLimit: 20,
       breakAfter: 10,
       remoteVoice: false,
+      voiceSource: 'recorded',
     },
     onboarding: false,
   };
@@ -193,6 +195,7 @@ export function parseState(raw: unknown): AppState | null {
       dailyLimit: finite(s.dailyLimit, 5, 60, 20),
       breakAfter: finite(s.breakAfter, 3, 30, 10),
       remoteVoice: s.remoteVoice === true,
+      voiceSource: s.voiceSource === 'device' ? 'device' : 'recorded',
     },
   };
 }

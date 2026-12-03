@@ -1,6 +1,7 @@
 import { readdir, readFile, writeFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
+import { parseAudioManifest } from '../src/core/audioAssets.ts';
 const root = path.resolve('dist');
 async function files(dir) {
   let all = [];
@@ -12,15 +13,31 @@ async function files(dir) {
   return all;
 }
 const all = (await files(root)).filter((f) => !['sw.js', '404.html', 'offline.html'].includes(f));
-const core = all.filter((f) => !f.endsWith('.mp3'));
+// The seven short animal calls are core learning assets; the larger narration pack is optional.
+const core = all.filter((f) => !/\.(mp3|bin)$/.test(f) || f.startsWith('sounds/'));
 const runtime = await readFile(new URL('./service-worker-runtime.js', import.meta.url), 'utf8');
-const manifest = JSON.parse(await readFile(path.join(root, 'audio/manifest.json'), 'utf8'));
-const audioFiles = [...new Set(Object.values(manifest))].sort();
+const rawManifest = JSON.parse(await readFile(path.join(root, 'audio/manifest.json'), 'utf8'));
+const manifest = parseAudioManifest(rawManifest);
+if (Object.keys(rawManifest).length !== Object.keys(manifest).length)
+  throw new Error('Invalid narration manifest entry');
+const audioFiles = [
+  ...new Set(
+    Object.values(manifest).map((asset) => (typeof asset === 'string' ? asset : asset.file)),
+  ),
+].sort();
 const audioHash = createHash('sha256');
 for (const file of audioFiles) {
-  if (!/^[a-zA-Z0-9_-]+\.mp3$/.test(file)) throw new Error('Unsafe audio path');
   audioHash.update(file);
-  audioHash.update(await readFile(path.join(root, 'audio', file)));
+  const bytes = await readFile(path.join(root, 'audio', file));
+  for (const asset of Object.values(manifest)) {
+    if (
+      typeof asset !== 'string' &&
+      asset.file === file &&
+      asset.offset + asset.length > bytes.length
+    )
+      throw new Error('Truncated narration bundle');
+  }
+  audioHash.update(bytes);
 }
 const audioVersion = audioHash.digest('hex').slice(0, 12);
 const hash = createHash('sha256').update(runtime).update(audioVersion);
@@ -41,7 +58,9 @@ console.log(
     offlineVersion: version,
     audioVersion,
     precacheAssets: core.length,
-    audioClips: all.filter((f) => f.endsWith('.mp3')).length,
+    narrationClips: Object.keys(manifest).length,
+    narrationFiles: audioFiles.length,
+    animalCalls: all.filter((f) => f.startsWith('sounds/') && f.endsWith('.mp3')).length,
     totalBytes: sizes.reduce((a, b) => a + b, 0),
   }),
 );

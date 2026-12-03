@@ -1,0 +1,86 @@
+[
+  {
+    "animal": "cat",
+    "source": "https://bigsoundbank.com/little-meow-of-a-cat-s0494.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Original animal recording; converted to mono MP3, limited to first six seconds, brief fade-in and peak limiter.",
+    "file": "cat-cc0-v1.mp3",
+    "sha256": "75bfe3ddea3e4cfba17580daa63d0850f317cf7582ff790f109129b9980d865f",
+    "duration": "0.574694",
+    "size": "7270"
+  },
+  {
+    "animal": "cow",
+    "source": "https://bigsoundbank.com/cow-moos-2-s2382.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Original animal recording; converted to mono MP3, limited to first six seconds, brief fade-in and peak limiter.",
+    "file": "cow-cc0-v1.mp3",
+    "sha256": "82b95168220ec36d14af039de5876a473fd4ebee5b10bd11ea4d0ae29a052de3",
+    "duration": "2.690612",
+    "size": "32699"
+  },
+  {
+    "animal": "goat",
+    "source": "https://bigsoundbank.com/bleating-goat-1-s0279.html",
+    "author": "DenisChardonnet",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Original animal recording; converted to mono MP3, limited to first six seconds, brief fade-in and peak limiter.",
+    "file": "goat-cc0-v1.mp3",
+    "sha256": "8e39a7c7ac3dd01ec24e0e20c29255fc8db9e76c2d9bf8ea2668f31c520b4069",
+    "duration": "1.253878",
+    "size": "15721"
+  },
+  {
+    "animal": "dog",
+    "source": "https://bigsoundbank.com/old-dog-barking-1-s2352.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Original animal recording; converted to mono MP3, limited to first six seconds, brief fade-in and peak limiter.",
+    "file": "dog-cc0-v1.mp3",
+    "sha256": "3588b210dadfbfeb6590a0a8666d15d3e1aa841cd46d98945c03344609e5ab62",
+    "duration": "5.746939",
+    "size": "69375"
+  },
+  {
+    "animal": "rooster",
+    "source": "https://bigsoundbank.com/song-of-rooster-s0283.html",
+    "author": "DenisChardonnet",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Original animal recording; converted to mono MP3, limited to first six seconds, brief fade-in and peak limiter.",
+    "file": "rooster-cc0-v1.mp3",
+    "sha256": "5f69a793abeafb278fbf5b42b751bc6c2f71c543bc0359fbabc6c8c51e78c3ef",
+    "duration": "2.377143",
+    "size": "29195"
+  },
+  {
+    "animal": "duck",
+    "source": "https://bigsoundbank.com/ducks-s0276.html",
+    "author": "DenisChardonnet",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Original animal recording; converted to mono MP3, limited to first six seconds, brief fade-in and peak limiter.",
+    "file": "duck-cc0-v1.mp3",
+    "sha256": "0787c7efc5e368b26bf47e495e0671b7d6c52cc00908ebe2037379c4224d426c",
+    "duration": "6.034286",
+    "size": "73082"
+  },
+  {
+    "animal": "hen",
+    "source": "https://bigsoundbank.com/hen-lays-1-s0975.html",
+    "author": "Joseph SARDIN",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "description": "Original animal recording; converted to mono MP3, limited to first six seconds, brief fade-in and peak limiter.",
+    "file": "hen-cc0-v1.mp3",
+    "sha256": "98f108ff8be67118a79a0eb56058f8a6be52cabfa7eb7c82f1fb1042191ffd81",
+    "duration": "6.034286",
+    "size": "72785"
+  }
+]

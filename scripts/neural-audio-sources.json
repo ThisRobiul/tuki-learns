@@ -1,0 +1,54 @@
+{
+  "pipelineVersion": "tuki-neural-v3-1",
+  "sampleRate": 24000,
+  "output": "MP3, mono, 24 kHz, 64 kbps",
+  "bengali": {
+    "model": "sulabhkatiyar/indic-tiny-tts-bengali",
+    "revision": "4fa9ed90ce079ced3180b8bf20d3bad0fab8f738",
+    "url": "https://huggingface.co/sulabhkatiyar/indic-tiny-tts-bengali",
+    "manifestSha256": "927f8f65a8ef7ffe5665b093d46acbcc796ccac3e90cc7a331126f598c8dbbe9",
+    "weightsLicense": "CC-BY-4.0",
+    "licenseUrl": "https://huggingface.co/sulabhkatiyar/indic-tiny-tts-bengali/blob/4fa9ed90ce079ced3180b8bf20d3bad0fab8f738/LICENSE.md",
+    "codeLicense": "MIT",
+    "voice": "female",
+    "speed": 0.96,
+    "seed": 42,
+    "credit": "Indic Tiny TTS by Sulabh Katiyar; Bengali acoustic model trained on AI4Bharat Rasa by Praveen Srinivasa Varadhan, Ashwin Sankar, Giri Raju and Mitesh M. Khapra (INTERSPEECH 2024).",
+    "dataset": "https://huggingface.co/datasets/ai4bharat/Rasa",
+    "datasetLicense": "CC-BY-4.0",
+    "vocoder": "charactr/vocos-mel-24khz",
+    "vocoderRevision": "0feb3fdd929bcd6649e0e7c5a688cf7dd012ef21",
+    "vocoderLicense": "MIT",
+    "localeNote": "Bengali neural reading voice trained on Indian Bengali. Not a verified bn-BD voice or a human narration recording."
+  },
+  "english": {
+    "model": "hexgrad/Kokoro-82M",
+    "version": "1.0",
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "weightsLicense": "Apache-2.0",
+    "runtime": "kokoro-onnx",
+    "runtimeVersion": "0.6.1",
+    "runtimeLicense": "MIT",
+    "runtimeUrl": "https://github.com/thewh1teagle/kokoro-onnx",
+    "voice": "af_heart",
+    "locale": "en-us",
+    "speed": 0.94,
+    "assets": {
+      "kokoro-v1.0.onnx": {
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/kokoro-v1.0.onnx",
+        "sha256": "beb0d1848dee9a49da392cc3df26958d46cfa35d321edf434f52949153f0df3a"
+      },
+      "voices-v1.0.bin": {
+        "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.1/voices-v1.0.bin",
+        "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+      }
+    },
+    "credit": "Kokoro-82M by hexgrad; architecture based on StyleTTS 2 and iSTFTNet. Kokoro ONNX runtime by thewh1teagle.",
+    "upstreamCredits": [
+      "Koniwa tnc, CC-BY-3.0: https://github.com/koniwa/koniwa",
+      "SIWIS, CC-BY-4.0: https://datashare.ed.ac.uk/handle/10283/2353"
+    ],
+    "phonemizerNote": "eSpeak-NG is used only to map English text to phonemes; Kokoro's neural model generates the waveform. No eSpeak waveform is used."
+  },
+  "quality": "Generated neural speech. Automated checks validate finite samples, non-silence, duration, clipping, MP3 decoding and catalogue coverage. Automated speech recognition is a separate limited intelligibility diagnostic; no claim of human pronunciation review."
+}

@@ -12,3 +12,9 @@ coverage/
 *.tsbuildinfo
 .vite/
 .cache/
+
+# Neural audio build cache and Python intermediates
+__pycache__/
+*.pyc
+.neural-build/
+.venv/

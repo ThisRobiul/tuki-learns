@@ -24,6 +24,7 @@ import {
   Flower2,
   Play,
   Heart,
+  Compass,
 } from 'lucide-react';
 import { useAppState } from './core/useAppState';
 import {
@@ -41,6 +42,8 @@ import { localDay, numberText, totalStars } from './core/progress';
 import type { Profile } from './core/progress';
 import type { CompletionEvent, Language, Level, Subject } from './types';
 import { lessons } from './content/curriculum';
+import { vocabularyCategories, vocabularyItems } from './content/vocabulary';
+import './explore-home.css';
 import { HeroScene, Mascot, SubjectArt } from './components/Artwork';
 import Modal from './components/Modal';
 import ParentGate from './components/ParentGate';
@@ -51,6 +54,7 @@ const GamesPage = lazy(() => import('./features/games/GamesPage'));
 const WritingStudio = lazy(() => import('./features/studio/WritingStudio'));
 const DrawingStudio = lazy(() => import('./features/studio/DrawingStudio'));
 const ParentPage = lazy(() => import('./features/parent/ParentPage'));
+const VocabularyExplorer = lazy(() => import('./features/explore/VocabularyExplorer'));
 function getRoute() {
   try {
     return decodeURIComponent(location.hash.slice(1) || '/home');
@@ -66,6 +70,7 @@ const ageLabels: Record<Level, [string, string]> = {
 const navItems = [
   { path: '/home', icon: Home, bn: 'আমার শেখার ঘর', en: 'My learning home' },
   { path: '/learn/bangla', icon: BookOpen, bn: 'শেখার বিষয়', en: 'Learning subjects' },
+  { path: '/explore', icon: Compass, bn: 'ছবিতে নতুন শব্দ', en: 'Picture dictionary' },
   { path: '/writing', icon: PencilLine, bn: 'হাতের লেখা', en: 'Writing practice' },
   { path: '/drawing', icon: Palette, bn: 'আঁকি ও রং করি', en: 'Art studio' },
   { path: '/games', icon: Gamepad2, bn: 'খেলার ঘর', en: 'Play & learn' },
@@ -164,6 +169,54 @@ function HomePage({
           </div>
         </div>
         <HeroScene />
+      </section>
+      <section className="home-discovery" aria-labelledby="discovery-heading">
+        <div className="section-heading">
+          <div>
+            <span className="discovery-kicker">
+              {bn ? 'বাংলা ও ইংরেজি একসঙ্গে' : 'BANGLA & ENGLISH TOGETHER'}
+            </span>
+            <h2 id="discovery-heading">
+              {bn ? 'দেখি, শুনি, চিনে নিই' : 'See it. Hear it. Know it.'}
+            </h2>
+            <p>
+              {bn
+                ? 'পশুপাখি, নিজের শরীর আর চেনা জিনিসের নাম শিখি।'
+                : 'Meet animals, explore your body and name the world around you.'}
+            </p>
+          </div>
+          <button className="secondary-button" onClick={() => navigate('/explore')}>
+            <Compass size={18} />
+            {bn ? 'সব বিভাগ দেখি' : 'Explore every topic'}
+          </button>
+        </div>
+        <div className="discovery-links">
+          {vocabularyCategories
+            .filter((category) =>
+              ['animals', 'birds', 'body', 'fruits', 'vehicles', 'objects'].includes(category.id),
+            )
+            .map((category) => (
+              <button key={category.id} onClick={() => navigate(`/explore/${category.id}`)}>
+                <span className="discovery-emoji" aria-hidden="true">
+                  {category.emoji}
+                </span>
+                <strong>{category.title[language]}</strong>
+                <small>
+                  {numberText(
+                    vocabularyItems.filter((item) => item.categoryId === category.id).length,
+                    language,
+                  )}{' '}
+                  {bn ? 'টি পরিচিতি' : 'discoveries'}
+                </small>
+              </button>
+            ))}
+        </div>
+        <p className="discovery-total">
+          {numberText(vocabularyCategories.length, language)} {bn ? 'টি বিভাগ' : 'topics'} ·{' '}
+          {numberText(vocabularyItems.length, language)}{' '}
+          {bn ? 'টি বাংলা–ইংরেজি পরিচিতি' : 'bilingual discoveries'} ·{' '}
+          {bn ? 'নাম শুনি, কাজ জানি, মিল খুঁজি' : 'Listen, discover, match'}
+        </p>
       </section>
       <section className="subjects-section">
         <div className="section-heading">
@@ -441,7 +494,7 @@ export default function App() {
     if (Date.now() < parentUntil) navigate(path);
     else setPendingParent(path);
   };
-  const isLearningRoute = /^\/(lesson|story|writing|drawing|games)(\/|$)/.test(route);
+  const isLearningRoute = /^\/(lesson|story|writing|drawing|games|explore)(\/|$)/.test(route);
   const learningActive =
     isLearningRoute &&
     !breakOpen &&
@@ -517,19 +570,40 @@ export default function App() {
     language,
     level: profile.level,
     onComplete: complete,
-    speak: (text: string, lang: Language = language) => {
-      void speak(text, lang);
+    speak: (text: string, lang: Language = language, options?: { slow?: boolean }) => {
+      void speak(text, lang, options);
     },
   };
-  const results = query.trim()
-    ? lessons
-        .filter(
-          (l) =>
-            `${l.title.bn} ${l.title.en} ${l.description.bn} ${l.description.en}`
-              .toLowerCase()
-              .includes(query.toLowerCase().trim()) && l.level <= profile.level,
-        )
-        .slice(0, 8)
+  const searchText = query.normalize('NFC').toLowerCase().trim();
+  const results = searchText
+    ? [
+        ...lessons
+          .filter(
+            (l) =>
+              `${l.title.bn} ${l.title.en} ${l.description.bn} ${l.description.en}`
+                .toLowerCase()
+                .includes(searchText) && l.level <= profile.level,
+          )
+          .map((lesson) => ({
+            id: lesson.id,
+            route: `/lesson/${lesson.id}`,
+            icon: lesson.icon,
+            title: lesson.title[language],
+            subtitle: subjectLabels[lesson.subject][language],
+          })),
+        ...vocabularyItems
+          .filter((item) =>
+            `${item.name.bn} ${item.name.en}`.normalize('NFC').toLowerCase().includes(searchText),
+          )
+          .map((item) => ({
+            id: item.id,
+            route: `/explore/${item.categoryId}/${item.id}`,
+            icon: item.emoji,
+            title: `${item.name.bn} · ${item.name.en}`,
+            subtitle: vocabularyCategories.find((category) => category.id === item.categoryId)!
+              .title[language],
+          })),
+      ].slice(0, 8)
     : [];
   let content: React.ReactNode;
   if (route === '/home' || (protectedRoute && !parentAllowed))
@@ -554,6 +628,15 @@ export default function App() {
         route={route}
         profile={profile}
         navigate={navigate}
+      />
+    );
+  else if (route === '/explore' || route.startsWith('/explore/'))
+    content = (
+      <VocabularyExplorer
+        key={`${route}-${profile.id}`}
+        {...activityProps}
+        initialCategory={route.split('/')[2]}
+        initialItemId={route.split('/')[3]}
       />
     );
   else if (route === '/writing') content = <WritingStudio key={profile.id} {...activityProps} />;
@@ -619,7 +702,9 @@ export default function App() {
             const active =
               item.path === '/learn/bangla'
                 ? route.startsWith('/learn/') || route.startsWith('/lesson/')
-                : route === item.path || (item.path === '/stories' && route.startsWith('/story/'));
+                : route === item.path ||
+                  (item.path === '/stories' && route.startsWith('/story/')) ||
+                  (item.path === '/explore' && route.startsWith('/explore/'));
             return (
               <button
                 key={item.path}
@@ -682,14 +767,14 @@ export default function App() {
             <div className="search-wrap">
               <Search size={18} />
               <input
-                aria-label={bn ? 'পাঠ খুঁজে দেখি' : 'Search lessons'}
+                aria-label={bn ? 'পাঠ ও শব্দ খুঁজে দেখি' : 'Search lessons and words'}
                 placeholder={bn ? 'কী শিখতে চাও?' : 'Find a little adventure…'}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 aria-controls={query ? 'tuki-search-results' : undefined}
                 onKeyDown={(e) => {
                   if (e.key === 'Escape') setQuery('');
-                  if (e.key === 'Enter' && results[0]) navigate(`/lesson/${results[0].id}`);
+                  if (e.key === 'Enter' && results[0]) navigate(results[0].route);
                   if (e.key === 'ArrowDown' && results.length) {
                     e.preventDefault();
                     document.querySelector<HTMLButtonElement>('.search-results button')?.focus();
@@ -710,19 +795,19 @@ export default function App() {
                 >
                   {results.length ? (
                     results.map((l) => (
-                      <button key={l.id} onClick={() => navigate(`/lesson/${l.id}`)}>
+                      <button key={l.id} onClick={() => navigate(l.route)}>
                         <span>{l.icon}</span>
                         <span>
-                          {l.title[language]}
-                          <small>{subjectLabels[l.subject][language]}</small>
+                          {l.title}
+                          <small>{l.subtitle}</small>
                         </span>
                       </button>
                     ))
                   ) : (
                     <p>
                       {bn
-                        ? 'এই স্তরে পাঠটি পাওয়া যায়নি। অন্যভাবে খুঁজে দেখো।'
-                        : 'No lesson found at this level. Try another word.'}
+                        ? 'পাঠ বা শব্দটি পাওয়া যায়নি। অন্যভাবে খুঁজে দেখো।'
+                        : 'No lesson or word found. Try another word.'}
                     </p>
                   )}
                 </div>
