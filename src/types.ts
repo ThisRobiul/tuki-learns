@@ -55,5 +55,5 @@ export interface ActivityProps {
   language: Language;
   level: Level;
   onComplete: (event: CompletionEvent) => void;
-  speak: (text: string, language?: Language) => void;
+  speak: (text: string, language?: Language, options?: { slow?: boolean }) => void;
 }

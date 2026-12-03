@@ -2,6 +2,32 @@
 
 All material source-release changes are recorded here. Dates identify prepared source releases, not proof of a live deployment.
 
+## 0.3.0 — 2026-12-02
+
+### Added
+
+- Add 164 bilingual vocabulary entries across 12 categories: animals, birds, aquatic life, insects, body, fruits, vegetables, plants, vehicles, everyday objects, family and professions. Every entry has names and a short fact in both languages.
+- Add the vocabulary explorer, search across its word library, category/item deep links, translation practice by category and 24 interactive body targets.
+- Add seven actual CC0 animal-call recordings with individual source credits and core offline caching.
+- Record user approval on 3 December 2026 of a 31-second Google AI Studio / Fola sample using `gemini-3.8-flash-tts`. The full replacement pack remains pending acquisition, review and integration. Preserve the earlier IndicTiny / Kokoro candidate tooling and technical evidence as held, unapproved work. The required catalogue expands to 1,779 phrases: 905 Bengali and 874 English.
+- Store the complete historical 1,779-entry candidate quality report losslessly in a deterministic gzip archive, with a compact JSON summary and compressed/original SHA-256 hashes.
+- Add vocabulary integrity checks for IDs, translations, category inventory, body targets and exact narration coverage.
+
+### Changed
+
+- Prefer bundled recordings by default; expose device speech as an explicit choice. Preserve pitch when slowing recorded playback.
+- Retain all existing curriculum IDs and the progress schema; category practice uses its own stable completion IDs.
+- Restore project guides from the misplaced `.github/docs/` location to root `docs/`, and update upgrade/publication instructions for the existing `ThisRobiul/tuki-learns` repository.
+
+### Clarified
+
+- The library has 50 lessons with 410 cards, plus 164 vocabulary entries: 574 combined cards/entries, not 574 lessons. Existing 151 lesson questions, four stories, two rhymes, 18 comprehension questions and eight games remain distinct counts.
+- New voices are synthetic. No human narration, Bangladeshi-accent certification or independent teacher/native-speaker approval is claimed. Catalogue coverage, generated-file checks and listening review are separate evidence.
+- When replacement recordings are accepted and included in the release, their changed bytes change the audio cache; prepare offline audio again after that update. Progress JSON and artwork PNG backups remain separate.
+- `docs/QA.md` records final build, test, audio and publication evidence. Historical 0.2.0 results do not establish 0.3.0 readiness, and a prepared source update does not establish a successful GitHub push or Pages deployment.
+
+See `docs/VOCABULARY-0.3.0.md`, `docs/VOICE-0.3.0.md` and `docs/RELEASE_SCOPE.md` for the inventories, provenance and boundaries.
+
 ## 0.2.0 — 2026-12-02
 
 ### Fixed

@@ -8,7 +8,13 @@ const runtime = readFileSync(
 );
 const scope = 'https://example.test/tuki/';
 function environment(
-  options: { version?: string; audioVersion?: string; quota?: boolean; audioFiles?: string[] } = {},
+  options: {
+    version?: string;
+    audioVersion?: string;
+    quota?: boolean;
+    audioFiles?: string[];
+    assets?: string[];
+  } = {},
 ) {
   const stores = new Map<string, Map<string, Response>>();
   const handlers: Record<string, (event: any) => void> = {};
@@ -39,7 +45,7 @@ function environment(
     CONFIG: {
       version: options.version ?? 'app-2',
       audioVersion: options.audioVersion ?? 'voice-1',
-      assets: ['index.html', 'assets/studio.js'],
+      assets: options.assets ?? ['index.html', 'assets/studio.js'],
       audioFiles: options.audioFiles ?? ['voice.mp3'],
     },
     self: {
@@ -124,6 +130,17 @@ describe('actual generated worker runtime', () => {
       await env.caches.open('tuki-_tuki_-audio-voice-1')
     ).put(scope + 'audio/voice.mp3', new Response('short'));
     expect((await env.request('audio/voice.mp3', { range: 'bytes=99-' }))?.status).toBe(416);
+  });
+  it('serves byte ranges for a core-cached animal call while offline', async () => {
+    const env = environment({ assets: ['index.html', 'sounds/cow.mp3'] });
+    await (
+      await env.caches.open('tuki-_tuki_-core-app-2')
+    ).put(scope + 'sounds/cow.mp3', new Response('abcdefgh'));
+    env.fetch.mockRejectedValue(new TypeError('Offline'));
+    const response = await env.request('sounds/cow.mp3', { range: 'bytes=2-5' });
+    expect(response?.status).toBe(206);
+    expect(await response?.text()).toBe('cdef');
+    expect(env.fetch).not.toHaveBeenCalled();
   });
   it('serves the cached shell and a lazy chunk while the origin is unavailable', async () => {
     const env = environment();

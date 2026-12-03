@@ -202,7 +202,7 @@ export default function ParentPage({
           </p>
         </div>
         <div className="panel">
-          <h2>{bn ? 'পাঠের কুইজের ফল' : 'Lesson quiz results'}</h2>
+          <h2>{bn ? 'পাঠ ও শব্দচর্চার ফল' : 'Lesson & vocabulary results'}</h2>
           {(['bangla', 'english', 'math', 'world'] as Subject[]).map((subject) => {
             const pct = accuracyFor(profile, subject);
             return (
@@ -225,8 +225,8 @@ export default function ParentPage({
           })}
           <p className="caption">
             {bn
-              ? 'এই চারটি শতাংশ শুধু বিষয়ভিত্তিক পাঠের কুইজের সেরা প্রচেষ্টায় প্রথমবার সঠিক উত্তরের অনুপাত। গেমসহ সব কার্যক্রমের ফল নিচে আছে। এটি কোনো মানসম্মত দক্ষতা পরীক্ষা নয়।'
-              : 'These four percentages show first-try accuracy from the best saved lesson quizzes. Results for all activities, including games, are below. This is practice feedback, not a standardized assessment.'}
+              ? 'এই চারটি শতাংশ বিষয়ভিত্তিক কুইজ ও শব্দচর্চার সেরা রাউন্ডে প্রথমবার সঠিক উত্তরের অনুপাত। নতুন শব্দচর্চা চারপাশের জগৎ বিষয়ের অন্তর্ভুক্ত। গেমসহ সব কার্যক্রমের ফল নিচে আছে। এটি কোনো মানসম্মত দক্ষতা পরীক্ষা নয়।'
+              : 'These four percentages show first-try accuracy from the best saved quizzes and vocabulary practice. Picture-dictionary practice belongs to Our wonderful world. Results for all activities, including games, are below. This is practice feedback, not a standardized assessment.'}
           </p>
         </div>
       </div>
@@ -255,10 +255,10 @@ export default function ParentPage({
                     <option key={filter} value={filter}>
                       {
                         (bn
-                          ? ['সব কার্যক্রম', 'পাঠের কুইজ', 'শেখার খেলা', 'লেখা ও আঁকা', 'গল্প ও ছড়া']
+                          ? ['সব কার্যক্রম', 'পাঠ ও শব্দচর্চা', 'শেখার খেলা', 'লেখা ও আঁকা', 'গল্প ও ছড়া']
                           : [
                               'All activities',
-                              'Lesson quizzes',
+                              'Lessons & vocabulary',
                               'Learning games',
                               'Writing & drawing',
                               'Stories & rhymes',

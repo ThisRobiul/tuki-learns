@@ -77,3 +77,13 @@ Competitor names and source links in the research document identify the products
 Contributors should submit code under MIT and their original educational/visual/audio work under the content licence stated above, while retaining any declared third-party exceptions. For a contributed recording, include speaker consent, exact transcript, language/accent, source and licence. For stock illustrations or recordings, preserve the source-specific licence and attribution instead of overwriting them with CC BY.
 
 The learning material and software are offered without a guarantee of educational outcomes. Human teaching, pronunciation, accessibility and child-usability review statuses are reported separately in `QA.md`; no professional approval is implied by this licence record.
+
+## 0.3.0 development additions
+
+The 164 new bilingual vocabulary entries and their original facts/translations in `src/content/vocabulary.ts` retain the project's CC BY 4.0 content terms. The original Body Explorer illustrations in `src/features/explore/BodyMap.tsx` are CC BY 4.0; interaction code remains MIT.
+
+Seven genuine animal-call recordings in `public/sounds/` are third-party **CC0** recordings from BigSoundBank, by Joseph SARDIN and Denis Chardonnet. Exact source pages, authors, hashes and durations are retained in `public/sounds/credits.json`; do not label these as project-created sounds.
+
+Human speech candidates from Wikimedia/Lingua Libre retain each recording's **CC0 or CC BY-SA 4.0** terms. The recording importer preserves per-file author, source revision, license and modification notices. Do not relabel ShareAlike recordings as MIT or ordinary CC BY. They have not yet been installed in the main audio manifest at this development checkpoint.
+
+The historical neural generation results described in `VOICE-0.3.0.md` remain candidates, not an approved voice replacement. On 3 December 2026 the user approved a separate 31-second Google AI Studio / Fola sample; its complete pack has not been acquired or integrated. The sample’s generation settings and scope are recorded in `VOICE_STATUS.md`; approval does not extend to all narration or establish a license for an as-yet unacquired pack. The current `public/audio` still contains the historical 0.2.0 speech pack. The final release must update this register, deployed notices and coverage/review evidence together with the selected audio.

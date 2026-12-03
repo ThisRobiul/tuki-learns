@@ -1,0 +1,5 @@
+# Build-time only; the website ships audio files, not these packages or model weights.
+numpy==2.5.5
+onnxruntime==1.32.0
+kokoro-onnx==0.6.1
+soundfile==0.14.0

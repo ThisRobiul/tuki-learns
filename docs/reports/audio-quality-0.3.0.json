@@ -1,0 +1,122 @@
+{
+  "builtAt": "2026-12-02T16:18:27.695127+00:00",
+  "pipeline": "tuki-neural-v3-1",
+  "fingerprint": "2b86eb888d1b158ae77fa4dd929d5b453d6902d237949808fb7230eaf3eadd8e",
+  "catalogueSha256": "d64e9776be8b2338e8559d2000f07a721c6d329479e258714f360afc36221e4e",
+  "modelVerification": {
+    "filesVerified": 67,
+    "checksums": "SHA-256"
+  },
+  "elapsedSeconds": 12.048,
+  "clips": 1779,
+  "reused": 1765,
+  "bytes": 39048516,
+  "durationSeconds": 4723.078,
+  "quality": "Generated neural speech. Automated checks validate finite samples, non-silence, duration, clipping, MP3 decoding and catalogue coverage. Automated speech recognition is a separate limited intelligibility diagnostic; no claim of human pronunciation review.",
+  "releaseStatus": "candidate-only; Bengali naturalness and pronunciation are not approved; public/audio unchanged",
+  "coverageVerification": {
+    "expected": 1779,
+    "actual": 1779,
+    "missing": [],
+    "extra": [],
+    "perFileSha256Verified": 1779,
+    "languages": {
+      "bn": 905,
+      "en": 874
+    }
+  },
+  "diagnostics": {
+    "humanListening": {
+      "performed": false,
+      "reason": "Execution environment explicitly does not support audio input. No listening approval claimed."
+    },
+    "asr": {
+      "model": "Systran/faster-whisper-small",
+      "revision": "536b0662742c02347bc0e980a01041f333bce120",
+      "note": "Diagnostic ASR only; not human listening or accent validation. No transcript prompts supplied.",
+      "entries": [
+        {
+          "reference": "গরু। গরু ঘাস খায়।",
+          "recognized": "गुरु, गुरु खाष खाए",
+          "language": "bn",
+          "path": "local-candidate/bn-female-cow.wav",
+          "elapsed": 3.3237609999999904
+        },
+        {
+          "reference": "হাঁস। হাঁসের পায়ের আঙুলের মধ্যে পাতলা পর্দা থাকে।",
+          "recognized": "Ⴡṃh†Ṣaṅ ॏ ლňaṆ ंĀma ṇŎ Strawberry Ṣaṃh Ṭh sagthaṁ Ṭh",
+          "language": "bn",
+          "path": "local-candidate/bn-female-duck.wav",
+          "elapsed": 51.803812899000036
+        },
+        {
+          "reference": "চোখ দিয়ে আমরা দেখি। কনুই ভাঁজ করি।",
+          "recognized": "चोग दे आम्रा दिख्षी कोनु भाज कोडी",
+          "language": "bn",
+          "path": "local-candidate/bn-female-body.wav",
+          "elapsed": 3.5656033890001027
+        },
+        {
+          "reference": "ছোট্ট বন্ধু, আজ আমরা পশুপাখির নাম শিখব।",
+          "recognized": "शोट्तो बन्दू, आज आमरा पोशुपकिन आम शिग्वो",
+          "language": "bn",
+          "path": "local-candidate/bn-female-welcome.wav",
+          "elapsed": 3.963680775000057
+        },
+        {
+          "reference": "We see with our eyes. We bend our elbows.",
+          "recognized": "We see with our eyes. We bend our elbows.",
+          "language": "en",
+          "path": "local-candidate/en-af_heart-body.wav",
+          "elapsed": 2.7720928009999852
+        },
+        {
+          "reference": "Hello, little friend. Today we will learn the names of animals and birds.",
+          "recognized": "Hello, little friend. Today we will learn the names of animals and birds.",
+          "language": "en",
+          "path": "local-candidate/en-af_heart-welcome.wav",
+          "elapsed": 2.5047768189999715
+        }
+      ]
+    },
+    "asrCombinedBengali": {
+      "reference": "গরু। গরু ঘাস খায়। হাঁস। হাঁসের পায়ের আঙুলের মধ্যে পাতলা পর্দা থাকে। চোখ দিয়ে আমরা দেখি। কনুই ভাঁজ করি। ছোট্ট বন্ধু, আজ আমরা পশুপাখির নাম শিখব।",
+      "recognized": "गुरू, गुरू गाश क्याए हाश, हाशर पार आमुलेर मुन्ते पत्ला पर्दाता के",
+      "duration": 15.5486875,
+      "elapsed": 4.327721221999923
+    },
+    "asrConclusion": {
+      "bn": "Inconclusive: another script or garbled/incomplete output. Not a pronunciation or naturalness pass.",
+      "en": "Two targeted sentence samples recognized verbatim. This does not certify the full catalogue."
+    },
+    "smoke": {
+      "count": 31,
+      "durationSeconds": 64.935,
+      "status": "passed finite signal, non-silence, duration, clipping, MP3 decoding; not a pronunciation test"
+    },
+    "shortEnglishSmoke": {
+      "count": 16,
+      "durationSeconds": 14.229,
+      "status": "passed same technical checks"
+    }
+  },
+  "reportFormat": "compact-summary; complete original JSON preserved losslessly in adjacent gzip archive",
+  "entryCount": 1779,
+  "fullReportArchive": {
+    "file": "audio-quality-0.3.0.full.json.gz",
+    "compression": "gzip",
+    "mtime": 0,
+    "compressedBytes": 258704,
+    "compressedSha256": "fd04b0a600590ffa7bf12196690633152fbca9f50bca93d88e839bf8a4dce652",
+    "uncompressedBytes": 2225679,
+    "uncompressedSha256": "db779b04ad0d72306854aab31d421b0e5616b2d1d40797ae4680ae3361baef68",
+    "entries": 1779,
+    "scope": "Historical Indic Tiny TTS / Kokoro candidate; not the user-approved Google/Fola sample."
+  },
+  "currentVoiceDecision": {
+    "updatedOn": "2026-12-03",
+    "status": "Google AI Studio Fola sample approved by user; full pack not acquired or integrated",
+    "details": "../VOICE_STATUS.md",
+    "historicalCandidateApproved": false
+  }
+}

@@ -63,6 +63,20 @@ describe('honest parent results and actionable review', () => {
     expect(recentActivityResults(original).map((item) => item.id)).toEqual(['new', 'old']);
     expect(original[0].id).toBe('old');
   });
+  it('reopens vocabulary results in the right topic and keeps the first-attempt metric', () => {
+    const vocabulary = record({
+      id: 'vocabulary-body-match',
+      subject: 'world',
+      correct: 4,
+      total: 6,
+    });
+    expect(activityPresentation(vocabulary, 'en')).toMatchObject({
+      route: '/explore/body',
+      metric: 'first-attempt',
+    });
+    expect(activityPresentation(vocabulary, 'bn').title).toContain('শরীর');
+    expect(filterActivity(vocabulary, 'lessons')).toBe(true);
+  });
   it('renders legacy memory as participation in both normal and print reports, not a zero score', () => {
     const profile = blankProfile();
     profile.completed.memory = record({ id: 'game-memory-level-1', correct: 0, total: 3 });

@@ -62,10 +62,27 @@ export function SettingsPage({
               <option value="en">English</option>
             </select>
           </div>
+          <div className="setting-row">
+            <label htmlFor="voice-source">{bn ? 'শোনার কণ্ঠ' : 'Reading voice'}</label>
+            <select
+              id="voice-source"
+              value={state.settings.voiceSource}
+              onChange={(e) =>
+                setSettings({ voiceSource: e.target.value === 'device' ? 'device' : 'recorded' })
+              }
+            >
+              <option value="recorded">{bn ? 'টুকির সংরক্ষিত কণ্ঠ' : 'Tuki recorded voice'}</option>
+              <option value="device">{bn ? 'ডিভাইসের কণ্ঠ' : 'Device voice'}</option>
+            </select>
+          </div>
           {(
             [
               { key: 'voice', bn: 'কথা ও উচ্চারণ', en: 'Voice & pronunciation' },
-              { key: 'sounds', bn: 'ছোট্ট আনন্দের শব্দ', en: 'Gentle celebration sounds' },
+              {
+                key: 'sounds',
+                bn: 'পশুপাখির ডাক ও আনন্দের শব্দ',
+                en: 'Animal calls & celebration sounds',
+              },
               {
                 key: 'remoteVoice',
                 bn: 'অনলাইন ডিভাইস ভয়েস ব্যবহার',
@@ -115,8 +132,8 @@ export function SettingsPage({
           </button>
           <p className="caption">
             {bn
-              ? 'ডিভাইসে স্থানীয় ভয়েস থাকলে সেটি ব্যবহার হয়। বিকল্প হিসেবে টুকির সংরক্ষিত কৃত্রিম ভয়েস বাজে; সব উচ্চারণ এখনো শিক্ষক দিয়ে যাচাই করা হয়নি।'
-              : 'A local device voice is preferred. Bundled synthetic audio is the fallback; pronunciation has not yet had independent teacher review.'}
+              ? 'টুকির সংরক্ষিত অডিও আগে বাজে, তাই ডিভাইস বদলালেও একই রেকর্ডিং শোনা যায়। চাইলে ডিভাইসের কণ্ঠ বেছে নিতে পারেন। কোনো উচ্চারণে ভুল শুনলে অভিভাবকের সহায়তায় জানাবেন। সব অডিওর স্বাধীন শিক্ষক-যাচাই এখনও বাকি।'
+              : 'Tuki plays its recordings first, so the reading voice stays consistent across devices. You can choose a device voice instead. Please report a pronunciation mistake with a grown-up’s help. Independent teacher review of all audio is still pending.'}
           </p>
         </div>
         <div className="panel">
@@ -418,8 +435,8 @@ const information: Record<
       {
         heading: ['যত্ন নিয়ে তৈরি', 'Created with care'],
         body: [
-          'প্রজেক্টের উদ্যোক্তা রবিউল ইসলাম, Shebayan technology। কোড উন্মুক্ত প্রকাশের জন্য প্রস্তুত। এই প্রথম সংস্করণটি কোনো বোর্ড অনুমোদিত পাঠ্যক্রম বা পেশাদার শিক্ষকের বিকল্প নয়।',
-          'A project by Robiul Islam of Shebayan technology, prepared for open-source release. This first release is not an accredited curriculum or a replacement for a teacher.',
+          'প্রজেক্টের উদ্যোক্তা রবিউল ইসলাম, Shebayan technology। কোড GitHub-এ উন্মুক্ত। পাঠ ও অনুশীলনের পাশাপাশি পশুপাখি, শরীর, খাবার ও পরিচিত জিনিসের বাংলা–ইংরেজি শব্দ শেখা যায়। এটি কোনো বোর্ড অনুমোদিত পাঠ্যক্রম নয়।',
+          'An open-source project by Robiul Islam of Shebayan technology. Alongside lessons and activities, explore Bengali and English words for animals, the body, food and everyday things. This is not an accredited curriculum.',
         ],
       },
       {
@@ -451,8 +468,8 @@ const information: Record<
       {
         heading: ['অডিও', 'Audio choices'],
         body: [
-          'স্থানীয় ডিভাইস ভয়েস অথবা একই সাইটের সংরক্ষিত অডিও ব্যবহার হয়। অভিভাবক অনলাইন ডিভাইস ভয়েস চালু করলে পাঠের লেখা ভয়েস সেবাদাতার কাছে যেতে পারে। কোনো শিশুর কথা রেকর্ড করা হয় না।',
-          'Audio uses a local device voice or bundled recordings served from this site. If a grown-up enables online device voices, lesson text may be processed by that voice provider. The app never records a child’s voice.',
+          'শুরুতে একই সাইটের সংরক্ষিত অডিও ব্যবহার হয়। চাইলে ডিভাইসের কণ্ঠ বেছে নেওয়া যায়। অভিভাবক অনলাইন ডিভাইস ভয়েস চালু করলে পাঠের লেখা ভয়েস সেবাদাতার কাছে যেতে পারে। কোনো শিশুর কথা রেকর্ড করা হয় না।',
+          'Audio starts with bundled recordings served from this site. A device voice is an optional choice. If a grown-up enables online device voices, lesson text may be processed by that voice provider. The app never records a child’s voice.',
         ],
       },
       {

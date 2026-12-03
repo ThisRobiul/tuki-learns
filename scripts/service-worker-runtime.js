@@ -99,7 +99,7 @@ self.addEventListener('fetch', (event) => {
       }
       const cacheName = isAudio ? audioName : coreName;
       const cached = await cachedResponse(cacheName, canonical.href);
-      if (cached) return isAudio ? rangedAudio(cached, request.headers.get('range')) : cached;
+      if (cached) return isAudio || (isCore && target.pathname.endsWith('.mp3')) ? rangedAudio(cached, request.headers.get('range')) : cached;
       try {
         const response = await fetch(request);
         if (isAudio || isCore) await putIfPossible(cacheName, canonical.href, response);

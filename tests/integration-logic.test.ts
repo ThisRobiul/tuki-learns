@@ -117,7 +117,7 @@ describe('audio failure recovery without network or browser', () => {
     expect(speechSpeak).not.toHaveBeenCalled();
     audio.stopAudio();
   });
-  it('uses bundled fallback when a local speech voice reports playback blocked', async () => {
+  it('uses bundled fallback when an explicitly chosen local speech voice reports playback blocked', async () => {
     vi.resetModules();
     const play = vi.fn().mockResolvedValue(undefined);
     class FakeAudio {
@@ -153,6 +153,13 @@ describe('audio failure recovery without network or browser', () => {
       vi.fn().mockResolvedValue({ ok: true, json: async () => ({ 'en:Apple': 'apple.mp3' }) }),
     );
     const audio = await import('../src/core/audio');
+    audio.configureAudio({
+      voice: true,
+      sounds: true,
+      speed: 0.9,
+      remoteVoice: false,
+      voiceSource: 'device',
+    });
     await audio.speak('Apple', 'en');
     await vi.waitFor(() => expect(play).toHaveBeenCalledOnce());
     audio.stopAudio();

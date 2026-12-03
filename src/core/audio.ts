@@ -1,15 +1,23 @@
 import type { Language } from '../types';
 import type { Settings } from './progress';
+import { animalSounds } from '../content/animalSounds';
+import { parseAudioManifest, resolveAudioSource, type AudioAsset } from './audioAssets';
 export type AudioStatus = { text: string; kind: 'speaking' | 'fallback' | 'unavailable' | 'idle' };
-let settings: Pick<Settings, 'voice' | 'sounds' | 'speed' | 'remoteVoice'> = {
+type AudioPreferences = Pick<
+  Settings,
+  'voice' | 'sounds' | 'speed' | 'remoteVoice' | 'voiceSource'
+>;
+let settings: AudioPreferences = {
   voice: true,
   sounds: true,
   speed: 0.9,
   remoteVoice: false,
+  voiceSource: 'recorded',
 };
 let player: HTMLAudioElement | null = null;
 let currentId = 0;
-let manifest: Record<string, string> | null = null;
+let manifest: Record<string, AudioAsset> | null = null;
+let releaseRecording: (() => void) | null = null;
 let audioContext: AudioContext | null = null;
 let lastStatus: AudioStatus = { text: '', kind: 'idle' };
 const listeners = new Set<(s: AudioStatus) => void>();
@@ -24,8 +32,10 @@ export function subscribeAudio(fn: (s: AudioStatus) => void) {
     listeners.delete(fn);
   };
 }
-export function configureAudio(next: typeof settings) {
-  settings = next;
+export function configureAudio(
+  next: Omit<AudioPreferences, 'voiceSource'> & Partial<Pick<AudioPreferences, 'voiceSource'>>,
+) {
+  settings = { ...next, voiceSource: next.voiceSource ?? 'recorded' };
   if (!next.voice) stopAudio();
 }
 export function normalizedText(text: string) {
@@ -35,6 +45,8 @@ export function stopAudio() {
   currentId++;
   player?.pause();
   player = null;
+  releaseRecording?.();
+  releaseRecording = null;
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   status({ text: '', kind: 'idle' });
 }
@@ -44,14 +56,7 @@ async function getManifest() {
     const r = await fetch(`${import.meta.env.BASE_URL}audio/manifest.json`);
     if (!r.ok) throw new Error('Audio manifest unavailable');
     const value: unknown = await r.json();
-    if (!value || typeof value !== 'object' || Array.isArray(value))
-      throw new Error('Invalid audio catalogue');
-    manifest = Object.fromEntries(
-      Object.entries(value).filter(
-        ([key, file]) =>
-          /^(bn|en):/.test(key) && typeof file === 'string' && /^[a-zA-Z0-9_-]+\.mp3$/.test(file),
-      ),
-    ) as Record<string, string>;
+    manifest = parseAudioManifest(value);
   } catch {
     return {};
   }
@@ -59,11 +64,15 @@ async function getManifest() {
 }
 export function availableVoices(language: Language) {
   if (!('speechSynthesis' in window)) return [];
-  return window.speechSynthesis
-    .getVoices()
-    .filter((v) => v.lang.toLowerCase().startsWith(language === 'bn' ? 'bn' : 'en'));
+  try {
+    return window.speechSynthesis
+      .getVoices()
+      .filter((v) => v.lang.toLowerCase().startsWith(language === 'bn' ? 'bn' : 'en'));
+  } catch {
+    return [];
+  }
 }
-export async function speak(text: string, language: Language = 'bn') {
+export async function speak(text: string, language: Language = 'bn', options?: { slow?: boolean }) {
   stopAudio();
   if (!settings.voice) {
     status({
@@ -80,8 +89,11 @@ export async function speak(text: string, language: Language = 'bn') {
   if (!phrase) return;
   const voices = availableVoices(language);
   const voice =
-    voices.find((v) => v.localService) ||
-    (settings.remoteVoice && navigator.onLine ? voices[0] : undefined);
+    settings.voiceSource === 'device'
+      ? voices.find((v) => v.localService) ||
+        (settings.remoteVoice && navigator.onLine ? voices[0] : undefined)
+      : undefined;
+  const playbackRate = Math.max(0.5, Math.min(1.25, settings.speed * (options?.slow ? 0.8 : 1)));
   let fallbackStarted = false;
   const fallback = async () => {
     if (id !== currentId || fallbackStarted) return;
@@ -99,12 +111,38 @@ export async function speak(text: string, language: Language = 'bn') {
       });
       return;
     }
-    player = new Audio(`${import.meta.env.BASE_URL}audio/${file}`);
-    player.playbackRate = settings.speed / 0.9;
-    player.onended = () => {
+    let source: Awaited<ReturnType<typeof resolveAudioSource>>;
+    try {
+      source = await resolveAudioSource(file);
+    } catch {
+      if (id === currentId)
+        status({
+          text:
+            language === 'bn'
+              ? 'অডিও পাওয়া যায়নি। ইন্টারনেট থাকলে আবার শোনো, অথবা সেটিংসে অডিও সংরক্ষণ করো।'
+              : 'Audio is unavailable. Try again while online, or save audio in Settings.',
+          kind: 'unavailable',
+        });
+      return;
+    }
+    if (id !== currentId) {
+      source.release();
+      return;
+    }
+    releaseRecording = source.release;
+    const recording = new Audio(source.url);
+    player = recording;
+    recording.playbackRate = playbackRate;
+    recording.preservesPitch = true;
+    let finished = false;
+    recording.onended = () => {
+      finished = true;
+      source.release();
       if (id === currentId) status({ text: '', kind: 'idle' });
     };
-    player.onerror = () => {
+    recording.onerror = () => {
+      finished = true;
+      source.release();
       if (id === currentId)
         status({
           text:
@@ -115,9 +153,10 @@ export async function speak(text: string, language: Language = 'bn') {
         });
     };
     try {
-      await player.play();
-      if (id === currentId) status({ text: phrase, kind: 'fallback' });
+      await recording.play();
+      if (id === currentId && !finished) status({ text: phrase, kind: 'fallback' });
     } catch {
+      source.release();
       if (id === currentId)
         status({
           text: language === 'bn' ? 'আবার শোনার বোতাম চাপো।' : 'Tap the listen button again.',
@@ -129,8 +168,8 @@ export async function speak(text: string, language: Language = 'bn') {
     const utterance = new SpeechSynthesisUtterance(phrase);
     utterance.voice = voice;
     utterance.lang = voice.lang;
-    utterance.rate = settings.speed;
-    utterance.pitch = 1.05;
+    utterance.rate = playbackRate;
+    utterance.pitch = 1;
     let started = false;
     const watchdog = setTimeout(() => {
       if (!started && id === currentId) {
@@ -181,5 +220,60 @@ export function playSuccess() {
     });
   } catch {
     /* Sound effects are optional. */
+  }
+}
+
+/** Deliberate playback only; never substitute a spoken animal name for a real animal call. */
+export async function playAnimalSound(
+  animalId: string,
+  language: Language = 'bn',
+): Promise<boolean> {
+  stopAudio();
+  const sound = animalSounds.find((entry) => entry.id === animalId);
+  if (!sound) return false;
+  if (!settings.sounds) {
+    status({
+      text:
+        language === 'bn'
+          ? 'শব্দ বন্ধ আছে। সেটিংসে শব্দ চালু করলে ডাক শোনা যাবে।'
+          : 'Sounds are off. Enable sounds in Settings to hear animal calls.',
+      kind: 'unavailable',
+    });
+    return false;
+  }
+  const id = currentId;
+  const recording = new Audio(`${import.meta.env.BASE_URL}sounds/${sound.file}`);
+  player = recording;
+  recording.volume = 0.75;
+  recording.playbackRate = 1;
+  let finished = false;
+  recording.onended = () => {
+    finished = true;
+    if (id === currentId) status({ text: '', kind: 'idle' });
+  };
+  recording.onerror = () => {
+    finished = true;
+    if (id === currentId)
+      status({
+        text:
+          language === 'bn'
+            ? 'ডাকটি চালানো যায়নি। আবার চেষ্টা করো।'
+            : 'The animal call could not play. Try again.',
+        kind: 'unavailable',
+      });
+  };
+  try {
+    await recording.play();
+    if (id !== currentId || finished) return false;
+    status({ text: `animal:${animalId}`, kind: 'fallback' });
+    return true;
+  } catch {
+    if (id === currentId)
+      status({
+        text:
+          language === 'bn' ? 'ডাক শোনার বোতামে আবার চাপো।' : 'Tap the animal-call button again.',
+        kind: 'unavailable',
+      });
+    return false;
   }
 }

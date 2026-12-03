@@ -1,0 +1,202 @@
+{
+  "preview_url": "http://127.0.0.1:4173/",
+  "preview_directory": "/workspace/sites/tuki-v3-preview/dist",
+  "observed_script": "assets/index-BKhBOX_5.js",
+  "viewport": {
+    "width": 1363,
+    "height": 936,
+    "document_client_width": 1348,
+    "document_scroll_width": 1348
+  },
+  "build_files": {
+    "index.html": {
+      "sha256": "18777b4c277c1325016607f2d6495a784a985cc4065100e9587efd4cccb78c24",
+      "bytes": 1767
+    },
+    "sw.js": {
+      "sha256": "8996c3ecd52b59abaecff2caa578a9b1ae284ac064c1faff0a75330adc0f042b",
+      "bytes": 36498
+    },
+    "assets/index-BKhBOX_5.js": {
+      "sha256": "6bf5eb4bc10ee20037b8709dac22049e9aef06ea5cd971daf08a3eb736341543",
+      "bytes": 523052
+    }
+  },
+  "service_worker_version_lines": [],
+  "screenshots": [
+    {
+      "path": "docs/screenshots/v0.3-body-back-desktop.jpg",
+      "width": 1348,
+      "height": 926,
+      "sha256": "098d8a3a46f7bbdf43acdbef72cfa7d4c2c5c3354033b3e5460615e5eebc519b"
+    },
+    {
+      "path": "docs/screenshots/v0.3-body-eye-desktop.jpg",
+      "width": 1348,
+      "height": 926,
+      "sha256": "e39c10700bcab42eefd0861501efe78ec71ceae592b3947a8758734f07d01de0"
+    },
+    {
+      "path": "docs/screenshots/v0.3-body-mouth-desktop.jpg",
+      "width": 1348,
+      "height": 926,
+      "sha256": "98f96a65991ab922f49a51f72b8fe6ad64611a7d51690e0112569cfecf7fd2ac"
+    },
+    {
+      "path": "docs/screenshots/v0.3-home-desktop.jpg",
+      "width": 1348,
+      "height": 926,
+      "sha256": "7080fa5668cd9e7bce21df179cbe4e5ab5fffef1841edced7138a801c47ba0cc"
+    },
+    {
+      "path": "docs/screenshots/v0.3-parent-result-desktop.jpg",
+      "width": 1348,
+      "height": 926,
+      "sha256": "d78b32f00b1843e4bb2bbb271648155686bf64340a55a8043a2117db43aea4ad"
+    },
+    {
+      "path": "docs/screenshots/v0.3-practice-preserved-desktop.jpg",
+      "width": 1348,
+      "height": 926,
+      "sha256": "159cb739db169e47a47b460260b6c9073bc4439cd371b3c74ac45f90d987ee64"
+    },
+    {
+      "path": "docs/screenshots/v0.3-practice-result-desktop.jpg",
+      "width": 1363,
+      "height": 936,
+      "sha256": "bd04b87c48a79becf72c76eeb5d887ddc8882d1b1c8464eab75432f11886dabf"
+    },
+    {
+      "path": "docs/screenshots/v0.3-reverse-practice-desktop.jpg",
+      "width": 1348,
+      "height": 926,
+      "sha256": "64deb317cb9b4caed2bf7aa06ded6a7896b9d755784e09a6a0ead67ac248436f"
+    },
+    {
+      "path": "docs/screenshots/v0.3-mobile-frames-320-390.jpg",
+      "width": 1363,
+      "height": 936,
+      "sha256": "b5651776587dbb07d548b0c4558cd830e50acb3d0259c6b861433120e576ab9a"
+    }
+  ],
+  "preview_status_at_evidence_save": "sites-preview status: Sites preview stopped",
+  "desktop_observations": {
+    "home_animals_navigation": "passed",
+    "global_eye_search_deep_link": "#/explore/body/vocab-body-eye",
+    "explorer_cross_category_search": "বিড়াল returned Cat and Squirrel; Cat selected and heading focused",
+    "body_views": "Front eye, back, tooth mouth detail and tongue hotspot checked; all 24 word buttons exposed",
+    "practice_preservation": "Wrong Bear answer for Cow stayed disabled after Learn→Practice and BN→EN interface switch",
+    "completed_result": "Animals EN→BN: 5/6 first try, saved once; parent showed 5/6 and 1 completed attempt",
+    "parent_practice_again": "Navigated to #/explore/animals",
+    "reverse_direction": "Birds BN→EN prompt চড়ুই and English answer choices stayed unchanged after EN→BN interface switch",
+    "real_call_controls_clicked": ["Cow", "Goat", "Cat", "Dog", "Duck", "Chicken", "Rooster"],
+    "console": "No app-origin warning/error in captured logs; extension metadata errors excluded",
+    "horizontal_overflow_px": 0,
+    "prior_parent_label_defect": "Vocabulary match was included under Lesson quizzes and world lesson aggregate; parent reports this wording corrected in later build",
+    "known_limits": [
+      "No auditory quality review",
+      "New vocabulary narration intentionally absent in this earlier build",
+      "Interrupted exhaustive body-selection loop is not claimed as 24 completed interactions",
+      "Mobile viewport checks belong to a separate later build/iframe harness"
+    ]
+  },
+  "narrow_frame_checks": {
+    "harness": "http://127.0.0.1:4173/qa-mobile.html",
+    "mode": "iframe CSS layout checks, not physical devices",
+    "geometry": [
+      {
+        "bodyScrollWidth": 305,
+        "clientWidth": 305,
+        "scripts": ["./assets/index-5pkiYKGJ.js"],
+        "scrollWidth": 305,
+        "stage": "body-320",
+        "width": 320
+      },
+      {
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "scripts": ["./assets/index-5pkiYKGJ.js"],
+        "scrollWidth": 375,
+        "stage": "home-390",
+        "width": 390
+      },
+      {
+        "bodyScrollWidth": 305,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "stage": "menu-open-320",
+        "width": 320
+      },
+      {
+        "bodyScrollWidth": 305,
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "stage": "category-index-320",
+        "width": 320
+      },
+      {
+        "bodyScrollWidth": 305,
+        "clientWidth": 305,
+        "focusedTag": "g",
+        "focusedText": "",
+        "scrollWidth": 305,
+        "stage": "hand-tap-320",
+        "width": 320
+      },
+      {
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "stage": "animals-390",
+        "width": 390
+      },
+      {
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "stage": "menu-open-390",
+        "width": 390
+      },
+      {
+        "bodyScrollWidth": 375,
+        "clientWidth": 375,
+        "focusedLabel": "মেনু খুলুন",
+        "focusedTag": "BUTTON",
+        "scrollWidth": 375,
+        "stage": "menu-closed-390",
+        "width": 390
+      }
+    ],
+    "verified_at_utc": "2026-12-02T16:38:28.048794+00:00",
+    "build_files": {
+      "index.html": {
+        "sha256": "98faec9f8983d2fcf689545e7ef6f898a6b39d37f6a9325917a868cd28cfb531",
+        "bytes": 1767
+      },
+      "sw.js": {
+        "sha256": "5bd34525914da8c7b3f3f1418b3ae000f3c9c485990b1d293855507940b8375f",
+        "bytes": 36498
+      },
+      "assets/index-5pkiYKGJ.js": {
+        "sha256": "72a67215f257077a5421c11469c182ed793bc577c18096dd12c5dbdfbe0242fc",
+        "bytes": 524580
+      }
+    },
+    "observations": {
+      "update_flow": "Visible update banner accepted in320; harness reloaded to ensure both frames used index-5pkiYKGJ.js",
+      "menu_320": "Opened drawer with close-button focus; dictionary navigation closed drawer and opened category index",
+      "menu_390": "Opened with close-button focus; closing returned focus to menu opener",
+      "body_320": "Category card opened Body; Hand hotspot selected হাত / Hand and14/24",
+      "category_390": "Home Animals card navigated to #/explore/animals",
+      "overflow": "No document/body horizontal overflow in the eight measured states",
+      "console": "No app-origin warning/error in captured logs; extension metadata errors excluded",
+      "screenshot": "Full-page capture timed out; one viewport screenshot retry succeeded",
+      "limits": [
+        "Iframe CSS-layout checks, not physical phone or touch hardware certification",
+        "Harness is preview-only and is not part of the repository or final release",
+        "No speech naturalness or auditory acceptance claim",
+        "The wider desktop journeys were on the earlier bundle recorded separately"
+      ]
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import { lessons, stories } from '../../content/curriculum';
+import { vocabularyCategories } from '../../content/vocabulary';
 import type { CompletionRecord } from '../../core/progress';
 import type { Language, Level } from '../../types';
 import { games, parseGameCompletion } from '../games/engine';
@@ -26,6 +27,16 @@ export function activityPresentation(
       : record.subject === 'writing'
         ? 'validated-strokes'
         : 'first-attempt';
+  const vocabulary = /^vocabulary-([a-z]+)-match$/.exec(record.id);
+  if (vocabulary) {
+    const category = vocabularyCategories.find((item) => item.id === vocabulary[1]);
+    if (category)
+      return {
+        title: `${category.title[language]} · ${language === 'bn' ? 'শব্দ মিল' : 'Word match'}`,
+        metric,
+        route: `/explore/${category.id}`,
+      };
+  }
   if (game)
     return {
       title: games.find((item) => item.id === game.game)!.title[language],
